@@ -43,14 +43,11 @@
         <li class="cat-item" data-dropdown="polo">
           <a href="#ofertas" class="back-to-store-link">POLO</a>
         </li>
-        <li class="cat-item has-dropdown" data-dropdown="camisa">
-          <a href="#ofertas" class="back-to-store-link">CAMISA</a>
+        <li class="cat-item has-dropdown" data-dropdown="kits">
+          <a href="#ofertas" class="back-to-store-link">KITS</a>
         </li>
         <li class="cat-item has-dropdown" data-dropdown="calca">
           <a href="#ofertas" class="back-to-store-link">CALÇA</a>
-        </li>
-        <li class="cat-item">
-          <a href="#ofertas" class="back-to-store-link">BERMUDA</a>
         </li>
         <li class="cat-item has-dropdown" data-dropdown="tenis">
           <a href="#ofertas" class="back-to-store-link">TÊNIS</a>
@@ -60,9 +57,6 @@
         </li>
         <li class="cat-item has-dropdown" data-dropdown="acessorios">
           <a href="#ofertas" class="back-to-store-link">ACESSÓRIOS</a>
-        </li>
-        <li class="cat-item">
-          <a href="#ofertas" class="back-to-store-link">CHINELOS</a>
         </li>
       </ul>
 
@@ -499,13 +493,11 @@
     <div class="container">
       <ul class="footer-cat-list">
         <li><a href="#ofertas">POLO</a></li>
-        <li><a href="#ofertas">CAMISA</a></li>
+        <li><a href="#ofertas">KITS</a></li>
         <li><a href="#ofertas">CALÇA</a></li>
-        <li><a href="#ofertas">BERMUDA</a></li>
         <li><a href="#ofertas">TÊNIS</a></li>
         <li><a href="#ofertas">JAQUETA</a></li>
         <li><a href="#ofertas">ACESSÓRIOS</a></li>
-        <li><a href="#ofertas">CHINELOS</a></li>
       </ul>
 
       <div class="footer-grid">
@@ -667,7 +659,7 @@
           { name: 'Rosa+Azul Escuro', img: 'img-kitzara/Short-Zara-Rosa.jpg', type: 'text' }
         ]
       },
-      // Kit Camisa e Bermudas (2 linhas de tamanho: Camisa P ao GG / Short 38 ao 44)
+      // Kit Camisa e Bermudas
       'kit-camisa-e-bermudas': {
         title: 'Kit Camisa e Bermudas',
         unitPrice: 159.99,
@@ -921,8 +913,8 @@
           { label: 'Polo Preta', productKey: 'polo', previewImg: 'img-polooldmoney/POLO OLD MONEY-PRETA.jpg' }
         ]
       },
-      camisa: {
-        caption: 'KIT CAMISA E BERMUDAS',
+      kits: {
+        caption: 'KITS',
         defaultImg: IMG_KIT_CAMISA_BERMUDA_AZUL_BEGE,
         items: [
           {
@@ -1135,6 +1127,7 @@
     const storefrontView = document.getElementById('storefrontView');
     const cartView = document.getElementById('cartView');
     const productModal = document.getElementById('productModal');
+    const modalBox = productModal.querySelector('.modal-box');
     const modalPhotoNextBtn = document.getElementById('modalPhotoNextBtn');
 
     let closeHoverTimeout = null;
@@ -1566,6 +1559,8 @@
       });
 
       productModal.classList.add('active');
+      productModal.scrollTop = 0;
+      modalBox.scrollTop = 0;
     }
 
     quickViewBtns.forEach(btn => {
