@@ -36,7 +36,7 @@
     </div>
   </header>
 
-  <!-- Barra de Categorias -->
+  <!-- Barra de Categorias (Fixa ao rolar) -->
   <nav class="category-bar">
     <div class="container">
       <ul class="cat-nav-list">
@@ -61,7 +61,7 @@
         <p>Roupas, calçados e acessórios das melhores marcas para você se vestir bem pagando pouco. Mais de 5 unidades na ZL!</p>
         <div class="hero-buttons">
           <a href="#ofertas" class="btn-primary">Ver Ofertas</a>
-          <a href="https://wa.me/5511999999999?text=Olá!%20Vim%20pelo%20site%20da%20JB%20Outlet." target="_blank" class="btn-whatsapp">
+          <a href="https://api.whatsapp.com/send/?phone=5511985316809&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" class="btn-whatsapp">
             <i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp
           </a>
         </div>
@@ -81,7 +81,7 @@
       </div>
 
       <div class="products-grid">
-        <!-- Produto 1: Polo Old Money com Carrossel Automático -->
+        <!-- Produto 1: Polo Old Money -->
         <div class="product-card">
           <span class="discount-tag">-40% OFF</span>
           <div class="product-slider">
@@ -97,11 +97,11 @@
               <span class="new-price">R$ 89,90</span>
             </div>
             <p class="installments">ou 3x de R$ 29,96 sem juros</p>
-            <a href="https://outletjb.lojavirtualnuvem.com.br/" target="_blank" class="btn-buy">Comprar Agora</a>
+            <button type="button" class="btn-buy open-product-modal" data-product="polo">Comprar Agora</button>
           </div>
         </div>
 
-        <!-- Produto 2: Calça De Alfaiataria com Carrossel Automático -->
+        <!-- Produto 2: Calça De Alfaiataria -->
         <div class="product-card">
           <span class="discount-tag">-35% OFF</span>
           <div class="product-slider">
@@ -117,11 +117,11 @@
               <span class="new-price">R$ 194,90</span>
             </div>
             <p class="installments">ou 6x de R$ 32,48 sem juros</p>
-            <a href="https://outletjb.lojavirtualnuvem.com.br/" target="_blank" class="btn-buy">Comprar Agora</a>
+            <button type="button" class="btn-buy open-product-modal" data-product="calca">Comprar Agora</button>
           </div>
         </div>
 
-        <!-- Produto 3: Jaqueta Chicago com Carrossel Automático -->
+        <!-- Produto 3: Jaqueta Chicago -->
         <div class="product-card">
           <span class="discount-tag">-50% OFF</span>
           <div class="product-slider">
@@ -135,33 +135,73 @@
               <span class="new-price">R$ 179,90</span>
             </div>
             <p class="installments">ou 6x de R$ 29,98 sem juros</p>
-            <a href="https://outletjb.lojavirtualnuvem.com.br/" target="_blank" class="btn-buy">Comprar Agora</a>
+            <button type="button" class="btn-buy open-product-modal" data-product="jaqueta">Comprar Agora</button>
           </div>
         </div>
 
-        <!-- Produto 4 -->
+        <!-- Produto 4: Kit Zara -->
         <div class="product-card">
           <span class="discount-tag">-30% OFF</span>
-          <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=80" alt="Kit Camisetas">
+          <div class="product-slider">
+            <img src="img-kitzara/Short-Zara-Rosa.jpg" alt="Short Zara Rosa" class="slide active">
+            <img src="img-kitzara/Short-Zara-Preto.jpg" alt="Short Zara Preto" class="slide">
+            <img src="img-kitzara/Short-Zara-Azul.jpg" alt="Short Zara Azul" class="slide">
+            <img src="img-kitzara/Short-Zara-Branco.jpg" alt="Short Zara Branco" class="slide">
+          </div>
           <div class="product-info">
-            <h3>Kit 3 Camisetas Algodão</h3>
+            <h3>Kit Zara</h3>
             <div class="price-box">
               <span class="old-price">R$ 199,90</span>
               <span class="new-price">R$ 139,90</span>
             </div>
             <p class="installments">ou 4x de R$ 34,97 sem juros</p>
-            <a href="https://outletjb.lojavirtualnuvem.com.br/" target="_blank" class="btn-buy">Comprar Agora</a>
+            <button type="button" class="btn-buy open-product-modal" data-product="kitzara">Comprar Agora</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Quem Somos -->
+  <!-- Modal Flutuante Dinâmico dos Produtos -->
+  <div id="productModal" class="modal-overlay">
+    <div class="modal-box">
+      <button type="button" id="closeProductModal" class="modal-close" aria-label="Fechar">&times;</button>
+
+      <div class="modal-image-col">
+        <img id="modalProductImg" src="img-polooldmoney/POLO OLD MONEY.jpg" alt="Produto">
+      </div>
+
+      <div class="modal-details-col">
+        <h2 id="modalProductTitle" class="modal-title">Polo Old Money</h2>
+        <p id="modalProductPrice" class="modal-price">R$ 89,90</p>
+
+        <div class="modal-option-group">
+          <span class="option-label">Tamanho: <strong id="selectedSizeText">P</strong></span>
+          <div id="modalSizeOptions" class="size-options"></div>
+        </div>
+
+        <div class="modal-option-group">
+          <span class="option-label">Cor: <strong id="selectedColorText">Doce de leite</strong></span>
+          <div id="modalColorOptions" class="color-options"></div>
+        </div>
+
+        <div class="modal-actions-row">
+          <div class="qty-box">
+            <button type="button" id="qtyMinus" class="qty-btn">-</button>
+            <span id="qtyValue" class="qty-value">1</span>
+            <button type="button" id="qtyPlus" class="qty-btn">+</button>
+          </div>
+          <button type="button" class="btn-modal-comprar">COMPRAR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quem Somos com Vídeo Direto -->
   <section id="quem-somos" class="about-section">
     <div class="container about-container">
-      <div class="about-image">
-        <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=900&q=80" alt="Interior da loja JB Outlet">
+      <div class="about-video">
+        <video src="video-quemsomos/video-quem-somos.mp4" controls autoplay muted loop playsinline></video>
       </div>
       <div class="about-content">
         <h2>Quem Somos?</h2>
@@ -209,12 +249,20 @@
     </div>
   </section>
 
-  <!-- Footer com Bandeiras Estilo Cartão -->
+  <!-- Footer com Bandeiras Estilo Cartão e Redes Sociais -->
   <footer class="footer">
     <div class="container footer-grid">
       <div>
         <a href="#" class="logo footer-logo">JB <span>OUTLET</span></a>
         <p>Preços acessíveis, estilo e qualidade na Zona Leste de São Paulo.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/outletjb._/" target="_blank" aria-label="Instagram da JB Outlet">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=100077054714086" target="_blank" aria-label="Facebook da JB Outlet">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+        </div>
       </div>
       <div>
         <h4>Links Rápidos</h4>
@@ -227,7 +275,7 @@
       </div>
       <div>
         <h4>Atendimento</h4>
-        <p><i class="fa-brands fa-whatsapp"></i> (11) 99999-9999</p>
+        <p><i class="fa-brands fa-whatsapp"></i> +55 11 96070-2935</p>
         <p><i class="fa-solid fa-location-dot"></i> Av. Nordestina, 6126B - Guaianases</p>
       </div>
     </div>
@@ -266,14 +314,14 @@
   </footer>
 
   <!-- Botão Flutuante WhatsApp -->
-  <a href="https://wa.me/5511999999999?text=Olá!%20Vim%20pelo%20site%20da%20JB%20Outlet%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20ofertas." target="_blank" class="whatsapp-float" aria-label="Falar no WhatsApp">
+  <a href="https://api.whatsapp.com/send/?phone=5511985316809&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" class="whatsapp-float" aria-label="Falar no WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
-  <!-- Script dos Carrosséis Automáticos -->
+  <!-- Scripts -->
   <script>
+    // Carrosséis Automáticos dos Cards
     const sliders = document.querySelectorAll('.product-slider');
-
     sliders.forEach(slider => {
       const slides = slider.querySelectorAll('.slide');
       let currentSlide = 0;
@@ -282,7 +330,147 @@
         slides[currentSlide].classList.remove('active');
         currentSlide = (currentSlide + 1) % slides.length;
         slides[currentSlide].classList.add('active');
-      }, 3000); // Troca a foto a cada 3 segundos
+      }, 3000);
+    });
+
+    // Dados dos Produtos para o Modal
+    const productsData = {
+      polo: {
+        title: 'Polo Old Money',
+        price: 'R$ 89,90',
+        sizes: ['P', 'M', 'G', 'GG'],
+        colors: [
+          { name: 'Doce de leite', img: 'img-polooldmoney/POLO OLD MONEY.jpg', type: 'text' },
+          { name: 'Bege', img: 'img-polooldmoney/POLO OLD MONEY-BEGGE.jpg', swatch: '#d6c5ae' },
+          { name: 'Branca', img: 'img-polooldmoney/POLO OLD MONEY-BRANCA.jpg', swatch: '#f7f7f7' },
+          { name: 'Preta', img: 'img-polooldmoney/POLO OLD MONEY-PRETA.jpg', swatch: '#111111' }
+        ]
+      },
+      calca: {
+        title: 'Calça De Alfaiataria',
+        price: 'R$ 194,90',
+        sizes: ['40', '42', '44', '46', '48', '50'],
+        colors: [
+          { name: 'Branca', img: 'img-calcadealfaiataria/Calça de alfaiataria com ajuste lateral.jpg', swatch: '#f7f7f7' }
+        ]
+      },
+      jaqueta: {
+        title: 'Jaqueta Chicago',
+        price: 'R$ 179,90',
+        sizes: ['P', 'M', 'G', 'GG'],
+        colors: [
+          { name: 'Preta', img: 'img-jaquetachicago/Jaqueta Chicago - frente.jpg', swatch: '#111111' }
+        ]
+      },
+      kitzara: {
+        title: 'Kit Zara',
+        price: 'R$ 139,90',
+        sizes: ['P', 'M', 'G', 'GG'],
+        colors: [
+          { name: 'Azul+bege', img: 'img-kitzara/Short-Zara-Azul.jpg', type: 'text' },
+          { name: 'Branco+preto', img: 'img-kitzara/Short-Zara-Branco.jpg', type: 'text' },
+          { name: 'Preto+Branco', img: 'img-kitzara/Short-Zara-Preto.jpg', type: 'text' },
+          { name: 'Rosa+Azul Escuro', img: 'img-kitzara/Short-Zara-Rosa.jpg', type: 'text' }
+        ]
+      }
+    };
+
+    const productModal = document.getElementById('productModal');
+    const closeProductModal = document.getElementById('closeProductModal');
+    const openProductBtns = document.querySelectorAll('.open-product-modal');
+    const modalProductImg = document.getElementById('modalProductImg');
+    const modalProductTitle = document.getElementById('modalProductTitle');
+    const modalProductPrice = document.getElementById('modalProductPrice');
+    const modalSizeOptions = document.getElementById('modalSizeOptions');
+    const modalColorOptions = document.getElementById('modalColorOptions');
+    const selectedSizeText = document.getElementById('selectedSizeText');
+    const selectedColorText = document.getElementById('selectedColorText');
+    const qtyMinus = document.getElementById('qtyMinus');
+    const qtyPlus = document.getElementById('qtyPlus');
+    const qtyValue = document.getElementById('qtyValue');
+
+    let quantity = 1;
+
+    function openModalWithProduct(productKey) {
+      const data = productsData[productKey];
+      if (!data) return;
+
+      quantity = 1;
+      qtyValue.textContent = quantity;
+
+      modalProductTitle.textContent = data.title;
+      modalProductPrice.textContent = data.price;
+      modalProductImg.src = data.colors[0].img;
+      modalProductImg.alt = data.title;
+
+      // Renderiza Tamanhos
+      modalSizeOptions.innerHTML = '';
+      selectedSizeText.textContent = data.sizes[0];
+      data.sizes.forEach((size, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `size-btn${index === 0 ? ' active' : ''}`;
+        btn.textContent = size;
+        btn.addEventListener('click', () => {
+          modalSizeOptions.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedSizeText.textContent = size;
+        });
+        modalSizeOptions.appendChild(btn);
+      });
+
+      // Renderiza Cores
+      modalColorOptions.innerHTML = '';
+      selectedColorText.textContent = data.colors[0].name;
+      data.colors.forEach((color, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        if (color.type === 'text') {
+          btn.className = `color-btn color-text-btn${index === 0 ? ' active' : ''}`;
+          btn.textContent = color.name;
+        } else {
+          btn.className = `color-btn color-swatch${index === 0 ? ' active' : ''}`;
+          btn.style.backgroundColor = color.swatch;
+          btn.title = color.name;
+        }
+        btn.addEventListener('click', () => {
+          modalColorOptions.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedColorText.textContent = color.name;
+          modalProductImg.src = color.img;
+        });
+        modalColorOptions.appendChild(btn);
+      });
+
+      productModal.classList.add('active');
+    }
+
+    openProductBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        openModalWithProduct(btn.dataset.product);
+      });
+    });
+
+    closeProductModal.addEventListener('click', () => {
+      productModal.classList.remove('active');
+    });
+
+    productModal.addEventListener('click', (e) => {
+      if (e.target === productModal) {
+        productModal.classList.remove('active');
+      }
+    });
+
+    qtyPlus.addEventListener('click', () => {
+      quantity++;
+      qtyValue.textContent = quantity;
+    });
+
+    qtyMinus.addEventListener('click', () => {
+      if (quantity > 1) {
+        quantity--;
+        qtyValue.textContent = quantity;
+      }
     });
   </script>
 
