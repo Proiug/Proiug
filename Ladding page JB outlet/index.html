@@ -20,9 +20,9 @@
   <!-- Header -->
   <header class="header">
     <div class="container header-content">
-      <a href="#inicio" class="logo">JB <span>OUTLET</span></a>
+      <a href="#inicio" class="logo back-to-store">JB <span>OUTLET</span></a>
 
-      <nav class="nav">
+      <nav class="nav store-only-nav">
         <ul class="nav-list">
           <li><a href="#ofertas">Ofertas</a></li>
           <li><a href="#quem-somos">Quem Somos</a></li>
@@ -30,133 +30,416 @@
         </ul>
       </nav>
 
-      <a href="https://outletjb.lojavirtualnuvem.com.br/" target="_blank" class="btn-store">
+      <a href="https://outletjb.lojavirtualnuvem.com.br/" class="btn-store">
         <i class="fa-solid fa-bag-shopping"></i> Loja Oficial
       </a>
     </div>
   </header>
 
-  <!-- Barra de Categorias (Fixa ao rolar) -->
-  <nav class="category-bar">
-    <div class="container">
+  <!-- Barra de Categorias (Fixa ao rolar) + Quadrado Flutuante Compacto -->
+  <nav class="category-bar" id="categoryBar">
+    <div class="container category-bar-inner">
       <ul class="cat-nav-list">
-        <li><a href="#ofertas">POLO</a></li>
-        <li><a href="#ofertas">CAMISA</a></li>
-        <li><a href="#ofertas">CALÇA</a></li>
-        <li><a href="#ofertas">BERMUDA</a></li>
-        <li><a href="#ofertas">TÊNIS</a></li>
-        <li><a href="#ofertas">JAQUETA</a></li>
-        <li><a href="#ofertas">ACESSÓRIOS</a></li>
-        <li><a href="#ofertas">CHINELOS</a></li>
+        <li class="cat-item" data-dropdown="polo">
+          <a href="#ofertas" class="back-to-store-link">POLO</a>
+        </li>
+        <li class="cat-item has-dropdown" data-dropdown="camisa">
+          <a href="#ofertas" class="back-to-store-link">CAMISA</a>
+        </li>
+        <li class="cat-item has-dropdown" data-dropdown="calca">
+          <a href="#ofertas" class="back-to-store-link">CALÇA</a>
+        </li>
+        <li class="cat-item">
+          <a href="#ofertas" class="back-to-store-link">BERMUDA</a>
+        </li>
+        <li class="cat-item has-dropdown" data-dropdown="tenis">
+          <a href="#ofertas" class="back-to-store-link">TÊNIS</a>
+        </li>
+        <li class="cat-item has-dropdown" data-dropdown="jaqueta">
+          <a href="#ofertas" class="back-to-store-link">JAQUETA</a>
+        </li>
+        <li class="cat-item has-dropdown" data-dropdown="acessorios">
+          <a href="#ofertas" class="back-to-store-link">ACESSÓRIOS</a>
+        </li>
+        <li class="cat-item">
+          <a href="#ofertas" class="back-to-store-link">CHINELOS</a>
+        </li>
       </ul>
+
+      <!-- Quadrado Flutuante Compacto ao passar o mouse -->
+      <div id="categoryHoverBox" class="category-hover-box" role="menu">
+        <div class="hover-box-links" id="hoverBoxLinks"></div>
+        <div class="hover-box-card" id="hoverBoxCard">
+          <img id="hoverBoxImg" src="https://scontent-gru2-1.xx.fbcdn.net/v/t51.82787-15/588737373_18071655128580635_8528804316841049961_n.jpg?stp=dst-jpegr_tt6&cstp=mx1440x1920&ctp=s1440x1920&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=QSO5rrbBGCcQ7kNvwEmKjlw&_nc_oc=AdocVZny_CvvnK7LFVlxQJ1rDFeFxLaTErjMePw8rX0xqIqP0wuY5ACflIMU0yv_g0WDjwY_ms5EwWDQzQOB7ASW&_nc_zt=23&se=-1&_nc_ht=scontent-gru2-1.xx&_nc_gid=OBa_cfircAiTND_2lJOOYg&_nc_ss=7b3a8&oh=00_AQW9hCempY8YVBBIJBnXGJ2ULdcvO9gn03qfLXav0RBlFA&oe=6B151459" alt="Destaque da categoria">
+          <span id="hoverBoxCaption" class="hover-box-caption">TÊNIS</span>
+        </div>
+      </div>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <section id="inicio" class="hero">
-    <div class="container hero-container">
-      <div class="hero-text">
-        <span class="badge-promo">OUTLET DA ZONA LESTE &bull; ATÉ 60% OFF</span>
-        <h1>ESTILO DE VERDADE COM PREÇO JUSTO.</h1>
-        <p>Roupas, calçados e acessórios das melhores marcas para você se vestir bem pagando pouco. Mais de 5 unidades na ZL!</p>
-        <div class="hero-buttons">
-          <a href="#ofertas" class="btn-primary">Ver Ofertas</a>
-          <a href="https://api.whatsapp.com/send/?phone=5511985316809&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" class="btn-whatsapp">
-            <i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp
+  <!-- Conteúdo Principal da Vitrine -->
+  <main id="storefrontView">
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+      <div class="container hero-container">
+        <div class="hero-text">
+          <span class="badge-promo">OUTLET DA ZONA LESTE &bull; ATÉ 60% OFF</span>
+          <h1>ESTILO DE VERDADE COM PREÇO JUSTO.</h1>
+          <p>Roupas, calçados e acessórios das melhores marcas para você se vestir bem pagando pouco. Mais de 5 unidades na ZL!</p>
+          <div class="hero-buttons">
+            <a href="#ofertas" class="btn-primary">Ver Ofertas</a>
+            <a href="https://api.whatsapp.com/send/?phone=5511985316809&text&type=phone_number&app_absent=0&utm_source=ig" class="btn-whatsapp">
+              <i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=900&q=80" alt="JB Outlet">
+        </div>
+      </div>
+    </section>
+
+    <!-- Ofertas / Produtos -->
+    <section id="ofertas" class="products">
+      <div class="container">
+        <div class="section-title">
+          <span>Seleção Especial</span>
+          <h2>MAIS VENDIDOS DA JB OUTLET</h2>
+        </div>
+
+        <div class="products-grid">
+          <!-- Produto 1: Polo Old Money -->
+          <div class="product-card" data-product="polo">
+            <div class="product-media-box">
+              <span class="discount-tag">-40% OFF</span>
+
+              <div class="wishlist-wrapper">
+                <button type="button" class="wishlist-btn" aria-label="Adicionar a lista de desejos">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+                <span class="wishlist-tooltip">adicionar a lista de desejos</span>
+              </div>
+
+              <button type="button" class="media-next-btn" aria-label="Próxima foto">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+
+              <div class="product-slider">
+                <img src="img-polooldmoney/POLO OLD MONEY.jpg" alt="Polo Old Money" class="slide active">
+                <img src="img-polooldmoney/POLO OLD MONEY-BEGGE.jpg" alt="Polo Old Money Bege" class="slide">
+                <img src="img-polooldmoney/POLO OLD MONEY-BRANCA.jpg" alt="Polo Old Money Branca" class="slide">
+                <img src="img-polooldmoney/POLO OLD MONEY-PRETA.jpg" alt="Polo Old Money Preta" class="slide">
+              </div>
+
+              <div class="media-hover-actions">
+                <button type="button" class="pill-action-btn quick-view-btn" data-product="polo">
+                  <span class="btn-text-label">Ver rapidamente</span>
+                  <span class="btn-icon-hover"><i class="fa-regular fa-eye"></i></span>
+                </button>
+                <button type="button" class="pill-action-btn buy-now-btn" data-product="polo">
+                  <span class="btn-text-label">Comprar Agora</span>
+                  <span class="btn-icon-hover"><i class="fa-solid fa-cart-shopping"></i></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <h3>Polo Old Money</h3>
+              <div class="price-box">
+                <span class="old-price">R$ 149,90</span>
+                <span class="new-price">R$ 89,90</span>
+              </div>
+              <p class="installments">ou 3x de R$ 29,96 sem juros</p>
+            </div>
+          </div>
+
+          <!-- Produto 2: Calça De Alfaiataria -->
+          <div class="product-card" data-product="calca">
+            <div class="product-media-box">
+              <span class="discount-tag">-35% OFF</span>
+
+              <div class="wishlist-wrapper">
+                <button type="button" class="wishlist-btn" aria-label="Adicionar a lista de desejos">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+                <span class="wishlist-tooltip">adicionar a lista de desejos</span>
+              </div>
+
+              <button type="button" class="media-next-btn" aria-label="Próxima foto">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+
+              <div class="product-slider">
+                <img src="img-calcadealfaiataria/Calça de alfaiataria com ajuste lateral.jpg" alt="Calça de Alfaiataria" class="slide active">
+                <img src="img-calcadealfaiataria/Calça de alfaiataria com ajuste lateral - Frente.jpg" alt="Calça de Alfaiataria Frente" class="slide">
+                <img src="img-calcadealfaiataria/Calça de alfaiataria com ajuste lateral - Lado.jpg" alt="Calça de Alfaiataria Lado" class="slide">
+                <img src="img-calcadealfaiataria/Calça de alfaiataria com ajuste lateral - costa.jpg" alt="Calça de Alfaiataria Costas" class="slide">
+              </div>
+
+              <div class="media-hover-actions">
+                <button type="button" class="pill-action-btn quick-view-btn" data-product="calca">
+                  <span class="btn-text-label">Ver rapidamente</span>
+                  <span class="btn-icon-hover"><i class="fa-regular fa-eye"></i></span>
+                </button>
+                <button type="button" class="pill-action-btn buy-now-btn" data-product="calca">
+                  <span class="btn-text-label">Comprar Agora</span>
+                  <span class="btn-icon-hover"><i class="fa-solid fa-cart-shopping"></i></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <h3>Calça De Alfaiataria</h3>
+              <div class="price-box">
+                <span class="old-price">R$ 299,90</span>
+                <span class="new-price">R$ 194,90</span>
+              </div>
+              <p class="installments">ou 6x de R$ 32,48 sem juros</p>
+            </div>
+          </div>
+
+          <!-- Produto 3: Jaqueta Chicago -->
+          <div class="product-card" data-product="jaqueta">
+            <div class="product-media-box">
+              <span class="discount-tag">-50% OFF</span>
+
+              <div class="wishlist-wrapper">
+                <button type="button" class="wishlist-btn" aria-label="Adicionar a lista de desejos">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+                <span class="wishlist-tooltip">adicionar a lista de desejos</span>
+              </div>
+
+              <button type="button" class="media-next-btn" aria-label="Próxima foto">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+
+              <div class="product-slider">
+                <img src="img-jaquetachicago/Jaqueta Chicago - frente.jpg" alt="Jaqueta Chicago Frente" class="slide active">
+                <img src="img-jaquetachicago/Jaqueta Chicago - costa.jpg" alt="Jaqueta Chicago Costas" class="slide">
+              </div>
+
+              <div class="media-hover-actions">
+                <button type="button" class="pill-action-btn quick-view-btn" data-product="jaqueta">
+                  <span class="btn-text-label">Ver rapidamente</span>
+                  <span class="btn-icon-hover"><i class="fa-regular fa-eye"></i></span>
+                </button>
+                <button type="button" class="pill-action-btn buy-now-btn" data-product="jaqueta">
+                  <span class="btn-text-label">Comprar Agora</span>
+                  <span class="btn-icon-hover"><i class="fa-solid fa-cart-shopping"></i></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <h3>Jaqueta Chicago</h3>
+              <div class="price-box">
+                <span class="old-price">R$ 359,90</span>
+                <span class="new-price">R$ 179,90</span>
+              </div>
+              <p class="installments">ou 6x de R$ 29,98 sem juros</p>
+            </div>
+          </div>
+
+          <!-- Produto 4: Kit Zara -->
+          <div class="product-card" data-product="kitzara">
+            <div class="product-media-box">
+              <span class="discount-tag">-30% OFF</span>
+
+              <div class="wishlist-wrapper">
+                <button type="button" class="wishlist-btn" aria-label="Adicionar a lista de desejos">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+                <span class="wishlist-tooltip">adicionar a lista de desejos</span>
+              </div>
+
+              <button type="button" class="media-next-btn" aria-label="Próxima foto">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+
+              <div class="product-slider">
+                <img src="img-kitzara/Short-Zara-Rosa.jpg" alt="Short Zara Rosa" class="slide active">
+                <img src="img-kitzara/Short-Zara-Preto.jpg" alt="Short Zara Preto" class="slide">
+                <img src="img-kitzara/Short-Zara-Azul.jpg" alt="Short Zara Azul" class="slide">
+                <img src="img-kitzara/Short-Zara-Branco.jpg" alt="Short Zara Branco" class="slide">
+              </div>
+
+              <div class="media-hover-actions">
+                <button type="button" class="pill-action-btn quick-view-btn" data-product="kitzara">
+                  <span class="btn-text-label">Ver rapidamente</span>
+                  <span class="btn-icon-hover"><i class="fa-regular fa-eye"></i></span>
+                </button>
+                <button type="button" class="pill-action-btn buy-now-btn" data-product="kitzara">
+                  <span class="btn-text-label">Comprar Agora</span>
+                  <span class="btn-icon-hover"><i class="fa-solid fa-cart-shopping"></i></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <h3>Kit Zara</h3>
+              <div class="price-box">
+                <span class="old-price">R$ 199,90</span>
+                <span class="new-price">R$ 139,90</span>
+              </div>
+              <p class="installments">ou 4x de R$ 34,97 sem juros</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quem Somos com Vídeo Direto -->
+    <section id="quem-somos" class="about-section">
+      <div class="container about-container">
+        <div class="about-video">
+          <video src="video-quemsomos/video-quem-somos.mp4" controls autoplay muted loop playsinline></video>
+        </div>
+        <div class="about-content">
+          <h2>Quem Somos?</h2>
+          <p>A <strong>JB Outlet</strong> nasceu com um propósito claro: levar estilo, qualidade e marcas desejadas para a quebrada, oferecendo preços realmente acessíveis para os moradores da Zona Leste de São Paulo.</p>
+          <p>Nossa história começou com apenas uma pequena loja no Brás. Com muito trabalho e a confiança dos nossos clientes, crescemos e hoje contamos com <strong>mais de 5 unidades espalhadas pela ZL</strong>.</p>
+          <p>Seja nas nossas lojas físicas ou aqui no online, entregamos praticidade, atendimento de verdade e o melhor custo-benefício para você se vestir bem todos os dias.</p>
+          <a href="https://outletjb.lojavirtualnuvem.com.br/" class="btn-about">
+            Compre Agora <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
       </div>
-      <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=900&q=80" alt="JB Outlet">
+    </section>
+
+    <!-- Localização / Mini Mapa -->
+    <section id="localizacao" class="location-section">
+      <div class="container">
+        <div class="section-title">
+          <span>Visite Nossa Loja</span>
+          <h2>NOSSA UNIDADE EM GUAIANASES</h2>
+        </div>
+
+        <div class="map-card">
+          <h3>Loja Guaianases</h3>
+          <p class="address-text">
+            Avenida Nordestina, 6126B<br>
+            Guaianases, São Paulo - SP, 08431-585
+          </p>
+
+          <div class="map-frame">
+            <iframe
+              src="https://www.google.com/maps?q=Avenida+Nordestina,+6126B,+Guaianases,+Sao+Paulo,+SP,+08431-585&output=embed"
+              width="100%"
+              height="320"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+          <a href="https://www.google.com/maps/search/?api=1&query=Avenida+Nordestina,+6126B,+Guaianases,+Sao+Paulo,+SP,+08431-585" class="btn-maps">
+            Ver no Google Maps
+          </a>
+        </div>
       </div>
+    </section>
+  </main>
+
+  <!-- Aba Dedicada de Categorias / Galerias -->
+  <section id="sneakerGalleryView" class="sneaker-gallery-page">
+    <div class="container">
+      <div class="sneaker-gallery-header">
+        <button type="button" id="backFromSneakersBtn" class="btn-back-gallery">
+          <i class="fa-solid fa-arrow-left"></i> Voltar para a loja
+        </button>
+        <span class="sneaker-badge">GALERIA EXCLUSIVA</span>
+        <h1 id="sneakerGalleryTitle" class="sneaker-gallery-title">Air Force</h1>
+        <p id="sneakerGallerySubtitle" class="sneaker-gallery-subtitle">Clique em qualquer opção para escolher tamanho e cor</p>
+      </div>
+
+      <div id="sneakerPhotosGrid" class="sneaker-showcase-grid"></div>
     </div>
   </section>
 
-  <!-- Ofertas / Produtos -->
-  <section id="ofertas" class="products">
-    <div class="container">
-      <div class="section-title">
-        <span>Seleção Especial</span>
-        <h2>MAIS VENDIDOS DA JB OUTLET</h2>
+  <!-- Página de Carrinho de Compras (Substitui a vitrine na mesma guia) -->
+  <section id="cartView" class="cart-page">
+    <div class="container cart-container">
+      <div class="cart-breadcrumb">
+        <a href="#inicio" id="breadcrumbHome">Início</a> &gt; <span>Carrinho de compras</span>
       </div>
 
-      <div class="products-grid">
-        <!-- Produto 1: Polo Old Money -->
-        <div class="product-card">
-          <span class="discount-tag">-40% OFF</span>
-          <div class="product-slider">
-            <img src="img-polooldmoney/POLO OLD MONEY.jpg" alt="Polo Old Money" class="slide active">
-            <img src="img-polooldmoney/POLO OLD MONEY-BEGGE.jpg" alt="Polo Old Money Bege" class="slide">
-            <img src="img-polooldmoney/POLO OLD MONEY-BRANCA.jpg" alt="Polo Old Money Branca" class="slide">
-            <img src="img-polooldmoney/POLO OLD MONEY-PRETA.jpg" alt="Polo Old Money Preta" class="slide">
-          </div>
-          <div class="product-info">
-            <h3>Polo Old Money</h3>
-            <div class="price-box">
-              <span class="old-price">R$ 149,90</span>
-              <span class="new-price">R$ 89,90</span>
-            </div>
-            <p class="installments">ou 3x de R$ 29,96 sem juros</p>
-            <button type="button" class="btn-buy open-product-modal" data-product="polo">Comprar Agora</button>
-          </div>
+      <h1 class="cart-main-title">Carrinho de compras</h1>
+
+      <div id="cartItemsWrapper">
+        <div class="cart-table-header">
+          <span>Produtos</span>
+          <span>Quantidade</span>
+          <span>Preço</span>
+          <span>Subtotal</span>
+          <span></span>
         </div>
 
-        <!-- Produto 2: Calça De Alfaiataria -->
-        <div class="product-card">
-          <span class="discount-tag">-35% OFF</span>
-          <div class="product-slider">
-            <img src="img-calcadealfaiataria/Calça de alfaiataria com ajuste lateral.jpg" alt="Calça de Alfaiataria" class="slide active">
-            <img src="img-calcadealfaiataria/Calça de alfaiataria com ajuste lateral - Frente.jpg" alt="Calça de Alfaiataria Frente" class="slide">
-            <img src="img-calcadealfaiataria/Calça de alfaiataria com ajuste lateral - Lado.jpg" alt="Calça de Alfaiataria Lado" class="slide">
-            <img src="img-calcadealfaiataria/Calça de alfaiataria com ajuste lateral - costa.jpg" alt="Calça de Alfaiataria Costas" class="slide">
-          </div>
-          <div class="product-info">
-            <h3>Calça De Alfaiataria</h3>
-            <div class="price-box">
-              <span class="old-price">R$ 299,90</span>
-              <span class="new-price">R$ 194,90</span>
+        <div class="cart-item-row" id="cartItemCard">
+          <div class="cart-product-cell">
+            <img id="cartStaticImg" src="img-polooldmoney/POLO OLD MONEY.jpg" alt="Produto escolhido" class="cart-static-img">
+            <div class="cart-product-meta">
+              <strong id="cartItemTitle">Polo Old Money</strong>
+              <span id="cartItemVariant">(P, Doce de leite)</span>
             </div>
-            <p class="installments">ou 6x de R$ 32,48 sem juros</p>
-            <button type="button" class="btn-buy open-product-modal" data-product="calca">Comprar Agora</button>
+          </div>
+
+          <div class="cart-qty-cell">
+            <div class="cart-qty-box">
+              <button type="button" id="cartQtyMinus" class="cart-qty-btn">-</button>
+              <span id="cartQtyNumber" class="cart-qty-number">1</span>
+              <button type="button" id="cartQtyPlus" class="cart-qty-btn">+</button>
+            </div>
+          </div>
+
+          <div class="cart-price-cell">
+            <span id="cartUnitPrice">R$ 89,90</span>
+          </div>
+
+          <div class="cart-subtotal-cell">
+            <strong id="cartSubtotalPrice">R$ 89,90</strong>
+          </div>
+
+          <div class="cart-remove-cell">
+            <button type="button" id="cartRemoveBtn" class="cart-remove-link">Apagar</button>
           </div>
         </div>
+      </div>
 
-        <!-- Produto 3: Jaqueta Chicago -->
-        <div class="product-card">
-          <span class="discount-tag">-50% OFF</span>
-          <div class="product-slider">
-            <img src="img-jaquetachicago/Jaqueta Chicago - frente.jpg" alt="Jaqueta Chicago Frente" class="slide active">
-            <img src="img-jaquetachicago/Jaqueta Chicago - costa.jpg" alt="Jaqueta Chicago Costas" class="slide">
+      <div id="cartEmptyState" class="cart-empty-box" style="display: none;">
+        <p>Seu carrinho está vazio no momento.</p>
+        <button type="button" id="emptyBackBtn" class="btn-primary">Ver mais produtos</button>
+      </div>
+
+      <div class="cart-bottom-grid" id="cartCheckoutGrid">
+        <div class="shipping-box">
+          <label for="cepInput" class="shipping-label">Meios de envio</label>
+          <div class="cep-input-group">
+            <input type="text" id="cepInput" class="cep-field" placeholder="Seu CEP" maxlength="9">
+            <button type="button" id="calcCepBtn" class="cep-calc-link">Calcular</button>
           </div>
-          <div class="product-info">
-            <h3>Jaqueta Chicago</h3>
-            <div class="price-box">
-              <span class="old-price">R$ 359,90</span>
-              <span class="new-price">R$ 179,90</span>
-            </div>
-            <p class="installments">ou 6x de R$ 29,98 sem juros</p>
-            <button type="button" class="btn-buy open-product-modal" data-product="jaqueta">Comprar Agora</button>
-          </div>
+          <a href="https://buscacepinter.correios.com.br/app/endereco/index.php" class="no-cep-link">Não sei meu CEP</a>
+          <p id="shippingFeedback" class="shipping-feedback"></p>
         </div>
 
-        <!-- Produto 4: Kit Zara -->
-        <div class="product-card">
-          <span class="discount-tag">-30% OFF</span>
-          <div class="product-slider">
-            <img src="img-kitzara/Short-Zara-Rosa.jpg" alt="Short Zara Rosa" class="slide active">
-            <img src="img-kitzara/Short-Zara-Preto.jpg" alt="Short Zara Preto" class="slide">
-            <img src="img-kitzara/Short-Zara-Azul.jpg" alt="Short Zara Azul" class="slide">
-            <img src="img-kitzara/Short-Zara-Branco.jpg" alt="Short Zara Branco" class="slide">
+        <div class="summary-box">
+          <div class="summary-line">
+            <span>Subtotal (sem frete):</span>
+            <strong id="summarySubtotal">R$ 89,90</strong>
           </div>
-          <div class="product-info">
-            <h3>Kit Zara</h3>
-            <div class="price-box">
-              <span class="old-price">R$ 199,90</span>
-              <span class="new-price">R$ 139,90</span>
-            </div>
-            <p class="installments">ou 4x de R$ 34,97 sem juros</p>
-            <button type="button" class="btn-buy open-product-modal" data-product="kitzara">Comprar Agora</button>
+          <div class="summary-line">
+            <span>Frete:</span>
+            <span id="summaryShipping" class="shipping-pending">Calcule para ver</span>
           </div>
+          <div class="summary-total-row">
+            <span class="total-label">Total:</span>
+            <strong id="summaryTotal" class="total-highlight">R$ 89,90</strong>
+          </div>
+          <p id="summaryInstallments" class="summary-installments">Ou até 3 x de R$ 29,96 sem juros</p>
+
+          <button type="button" id="startPurchaseBtn" class="btn-start-purchase">Iniciar Compra</button>
+          <button type="button" id="seeMoreProductsBtn" class="btn-see-more">Ver mais produtos</button>
         </div>
       </div>
     </div>
@@ -169,6 +452,9 @@
 
       <div class="modal-image-col">
         <img id="modalProductImg" src="img-polooldmoney/POLO OLD MONEY.jpg" alt="Produto">
+        <button type="button" id="modalPhotoNextBtn" class="modal-photo-arrow" aria-label="Próxima foto do produto">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
       </div>
 
       <div class="modal-details-col">
@@ -191,153 +477,161 @@
             <span id="qtyValue" class="qty-value">1</span>
             <button type="button" id="qtyPlus" class="qty-btn">+</button>
           </div>
-          <button type="button" class="btn-modal-comprar">COMPRAR</button>
+          <button type="button" id="modalConfirmBuyBtn" class="btn-modal-comprar">COMPRAR</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Quem Somos com Vídeo Direto -->
-  <section id="quem-somos" class="about-section">
-    <div class="container about-container">
-      <div class="about-video">
-        <video src="video-quemsomos/video-quem-somos.mp4" controls autoplay muted loop playsinline></video>
-      </div>
-      <div class="about-content">
-        <h2>Quem Somos?</h2>
-        <p>A <strong>JB Outlet</strong> nasceu com um propósito claro: levar estilo, qualidade e marcas desejadas para a quebrada, oferecendo preços realmente acessíveis para os moradores da Zona Leste de São Paulo.</p>
-        <p>Nossa história começou com apenas uma pequena loja no Brás. Com muito trabalho e a confiança dos nossos clientes, crescemos e hoje contamos com <strong>mais de 5 unidades espalhadas pela ZL</strong>.</p>
-        <p>Seja nas nossas lojas físicas ou aqui no online, entregamos praticidade, atendimento de verdade e o melhor custo-benefício para você se vestir bem todos os dias.</p>
-        <a href="https://outletjb.lojavirtualnuvem.com.br/" target="_blank" class="btn-about">
-          Compre Agora <i class="fa-solid fa-arrow-right"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Localização / Mini Mapa -->
-  <section id="localizacao" class="location-section">
-    <div class="container">
-      <div class="section-title">
-        <span>Visite Nossa Loja</span>
-        <h2>NOSSA UNIDADE EM GUAIANASES</h2>
-      </div>
-
-      <div class="map-card">
-        <h3>Loja Guaianases</h3>
-        <p class="address-text">
-          Avenida Nordestina, 6126B<br>
-          Guaianases, São Paulo - SP, 08431-585
-        </p>
-
-        <div class="map-frame">
-          <iframe
-            src="https://www.google.com/maps?q=Avenida+Nordestina,+6126B,+Guaianases,+Sao+Paulo,+SP,+08431-585&output=embed"
-            width="100%"
-            height="320"
-            style="border:0;"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-
-        <a href="https://www.google.com/maps/search/?api=1&query=Avenida+Nordestina,+6126B,+Guaianases,+Sao+Paulo,+SP,+08431-585" target="_blank" class="btn-maps">
-          Ver no Google Maps
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer com Bandeiras Estilo Cartão e Redes Sociais -->
+  <!-- Rodapé Profissional Inspirado na Referência -->
   <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <a href="#" class="logo footer-logo">JB <span>OUTLET</span></a>
-        <p>Preços acessíveis, estilo e qualidade na Zona Leste de São Paulo.</p>
-        <div class="social-links">
-          <a href="https://www.instagram.com/outletjb._/" target="_blank" aria-label="Instagram da JB Outlet">
-            <i class="fa-brands fa-instagram"></i>
-          </a>
-          <a href="https://www.facebook.com/profile.php?id=100077054714086" target="_blank" aria-label="Facebook da JB Outlet">
-            <i class="fa-brands fa-facebook-f"></i>
-          </a>
-        </div>
-      </div>
-      <div>
-        <h4>Links Rápidos</h4>
-        <ul>
-          <li><a href="#ofertas">Ofertas</a></li>
-          <li><a href="#quem-somos">Quem Somos</a></li>
-          <li><a href="#localizacao">Onde Estamos</a></li>
-          <li><a href="https://outletjb.lojavirtualnuvem.com.br/" target="_blank">Loja Online</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Atendimento</h4>
-        <p><i class="fa-brands fa-whatsapp"></i> +55 11 96070-2935</p>
-        <p><i class="fa-solid fa-location-dot"></i> Av. Nordestina, 6126B - Guaianases</p>
+    <div class="footer-social-strip">
+      <div class="container footer-social-inner">
+        <a href="https://www.instagram.com/outletjb._/" aria-label="Instagram da JB Outlet" class="footer-ig-icon">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=100077054714086" aria-label="Facebook da JB Outlet" class="footer-ig-icon">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
       </div>
     </div>
 
-    <div class="container payment-bar">
-      <div class="payment-flags">
-        <div class="pay-card" title="Mastercard">
-          <div class="mc-circles">
-            <span class="mc-red"></span>
-            <span class="mc-orange"></span>
+    <div class="container">
+      <ul class="footer-cat-list">
+        <li><a href="#ofertas">POLO</a></li>
+        <li><a href="#ofertas">CAMISA</a></li>
+        <li><a href="#ofertas">CALÇA</a></li>
+        <li><a href="#ofertas">BERMUDA</a></li>
+        <li><a href="#ofertas">TÊNIS</a></li>
+        <li><a href="#ofertas">JAQUETA</a></li>
+        <li><a href="#ofertas">ACESSÓRIOS</a></li>
+        <li><a href="#ofertas">CHINELOS</a></li>
+      </ul>
+
+      <div class="footer-grid">
+        <div>
+          <a href="#inicio" class="logo footer-logo">JB <span>OUTLET</span></a>
+          <p>Preços acessíveis, estilo e qualidade na Zona Leste de São Paulo.</p>
+        </div>
+        <div>
+          <h4>Links Rápidos</h4>
+          <ul>
+            <li><a href="#ofertas">Ofertas</a></li>
+            <li><a href="#quem-somos">Quem Somos</a></li>
+            <li><a href="#localizacao">Onde Estamos</a></li>
+            <li><a href="https://outletjb.lojavirtualnuvem.com.br/">Loja Online</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Atendimento</h4>
+          <p><i class="fa-brands fa-whatsapp"></i> +55 11 96070-2935</p>
+          <p><i class="fa-solid fa-location-dot"></i> Av. Nordestina, 6126B - Guaianases</p>
+        </div>
+      </div>
+
+      <div class="payment-bar">
+        <div class="payment-flags">
+          <div class="pay-card" title="Mastercard">
+            <div class="mc-circles">
+              <span class="mc-red"></span>
+              <span class="mc-orange"></span>
+            </div>
+          </div>
+          <div class="pay-card pay-visa" title="Visa">VISA</div>
+          <div class="pay-card pay-elo" title="Elo">elo</div>
+          <div class="pay-card pay-amex" title="American Express">AMEX</div>
+          <div class="pay-card pay-diners" title="Diners Club">
+            <i class="fa-brands fa-cc-diners-club"></i>
+          </div>
+          <div class="pay-card pay-boleto" title="Boleto Bancário">
+            <i class="fa-solid fa-barcode"></i>
+            <span>Boleto</span>
+          </div>
+          <div class="pay-card pay-pix" title="Pix">
+            <i class="fa-brands fa-pix"></i> pix
           </div>
         </div>
-        <div class="pay-card pay-visa" title="Visa">VISA</div>
-        <div class="pay-card pay-elo" title="Elo">elo</div>
-        <div class="pay-card pay-amex" title="American Express">AMEX</div>
-        <div class="pay-card pay-diners" title="Diners Club">
-          <i class="fa-brands fa-cc-diners-club"></i>
-        </div>
-        <div class="pay-card pay-boleto" title="Boleto Bancário">
-          <i class="fa-solid fa-barcode"></i>
-          <span>Boleto</span>
-        </div>
-        <div class="pay-card pay-pix" title="Pix">
-          <i class="fa-brands fa-pix"></i> pix
+
+        <div class="ssl-seal">
+          <i class="fa-solid fa-lock"></i> Site seguro com criptografia (SSL) &bull; Compra 100% Protegida
         </div>
       </div>
 
-      <div class="ssl-seal">
-        <i class="fa-solid fa-lock"></i> Site seguro com criptografia (SSL) &bull; Compra 100% Protegida
+      <div class="footer-bottom">
+        <p>&copy; 2026 JB Outlet. Todos os direitos reservados.</p>
       </div>
     </div>
 
-    <div class="footer-bottom">
-      <p>&copy; 2026 JB Outlet. Todos os direitos reservados.</p>
+    <!-- Barra Inferior de Cookies Estilo Referência -->
+    <div id="cookieBanner" class="cookie-bar">
+      <div class="container cookie-bar-inner">
+        <p>Ao navegar por este site <strong>você aceita o uso de cookies</strong> para agilizar a sua experiência de compra.</p>
+        <button type="button" id="acceptCookiesBtn" class="cookie-btn">Entendi</button>
+      </div>
     </div>
   </footer>
 
   <!-- Botão Flutuante WhatsApp -->
-  <a href="https://api.whatsapp.com/send/?phone=5511985316809&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" class="whatsapp-float" aria-label="Falar no WhatsApp">
+  <a href="https://api.whatsapp.com/send/?phone=5511985316809&text&type=phone_number&app_absent=0&utm_source=ig" class="whatsapp-float" aria-label="Falar no WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
   <!-- Scripts -->
   <script>
-    // Carrosséis Automáticos dos Cards
-    const sliders = document.querySelectorAll('.product-slider');
-    sliders.forEach(slider => {
-      const slides = slider.querySelectorAll('.slide');
-      let currentSlide = 0;
+    // Links Air Force
+    const IMG_AF_VINHO_BRANCO = 'https://scontent-gru2-1.xx.fbcdn.net/v/t51.82787-15/588737373_18071655128580635_8528804316841049961_n.jpg?stp=dst-jpegr_tt6&cstp=mx1440x1920&ctp=s1440x1920&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=QSO5rrbBGCcQ7kNvwEmKjlw&_nc_oc=AdocVZny_CvvnK7LFVlxQJ1rDFeFxLaTErjMePw8rX0xqIqP0wuY5ACflIMU0yv_g0WDjwY_ms5EwWDQzQOB7ASW&_nc_zt=23&se=-1&_nc_ht=scontent-gru2-1.xx&_nc_gid=OBa_cfircAiTND_2lJOOYg&_nc_ss=7b3a8&oh=00_AQW9hCempY8YVBBIJBnXGJ2ULdcvO9gn03qfLXav0RBlFA&oe=6B151459';
+    const IMG_AF_BRANCO = 'https://scontent-gru1-2.xx.fbcdn.net/v/t51.82787-15/589023099_18071655149580635_7353628983533711911_n.jpg?stp=dst-jpegr_tt6&cstp=mx1440x1920&ctp=s1440x1920&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=sQOB3yy6bDAQ7kNvwF6JlQq&_nc_oc=AdrnpODfPP0eZJ6WSG2Mg8lvdhussXVzkhmIBzcs9VZQtUAApQUXGXmWssuscycj4tDxG7kIJPJG8gquUIpeQ0GT&_nc_zt=23&se=-1&_nc_ht=scontent-gru1-2.xx&_nc_gid=xrmtFbVDw0I8eC89HzQVkQ&_nc_ss=7b3a8&oh=00_AQXLNhRVQj7_lBQZr79O9d_IvGhanI9iuXD8eb1amQIV6g&oe=6B14E7C4';
+    const IMG_AF_PRETO_BRANCO = 'https://scontent-gru1-1.xx.fbcdn.net/v/t51.82787-15/588860328_18071653511580635_2114943203307438617_n.jpg?stp=dst-jpegr_tt6&cstp=mx1440x1920&ctp=s1440x1920&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=IYpO6M5ZQEkQ7kNvwFqITD4&_nc_oc=AdpyeY5nm820EZGCTYWyimCjXnoySBfNMMH3FkU_1tye4eQ7N0pRIZV68cpo5neZJDib0aRz5NbLQOJoCU5xa8So&_nc_zt=23&se=-1&_nc_ht=scontent-gru1-1.xx&_nc_gid=oTH2O9GQVasKSZ90v-ufag&_nc_ss=7b3a8&oh=00_AQW7Ttc9mOQdvh-Jyq9CliaxR8mbeT5JLknKcev2mSRQQA&oe=6B150532';
 
-      setInterval(() => {
-        slides[currentSlide].classList.remove('active');
-        currentSlide = (currentSlide + 1) % slides.length;
-        slides[currentSlide].classList.add('active');
-      }, 3000);
-    });
+    // Links Tênis Zara
+    const IMG_ZARA_VELCRO_1 = 'https://scontent-gru2-1.xx.fbcdn.net/v/t51.82787-15/521378177_18055705088580635_5708229824577308835_n.jpg?stp=dst-jpg_tt6&cstp=mx1284x1712&ctp=s1284x1712&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=QZw2JBIThwAQ7kNvwElqnMh&_nc_oc=AdqwDtcbYG4OOIKwFoIFA4JjP1JLbqSScwwSVfiQnS3deKbYEuxVx_omxGWkf5FKCbHGjxh6Rwcw_87MExWSJQdY&_nc_zt=23&_nc_ht=scontent-gru2-1.xx&_nc_gid=GVUlOoBWLEJrbpIuGW-gxQ&_nc_ss=7b3a8&oh=00_AQWUsbZC39VnwPnbGB9JWkZsdNpmN5XRZuNr-pf8UYnz7w&oe=6B14E979';
+    const IMG_ZARA_VELCRO_2 = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6tiVnG_Thj4Es97kPFuntwqoOb5z-LgjjsM6fqxqnWQ&s=10';
+    const IMG_ZARA_MULTICOLOR = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQELBtNL_i71UuYgD4pQSLUBQjpw49eUBsxG2TKYrXN2g&s=10';
+    const IMG_ZARA_PLATAFORMA = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtDqql1XHmWXlGRWOVDqP5cBWHLDj44Zi22jqPXiD16Q&s=10';
 
-    // Dados dos Produtos para o Modal
+    // Links Tênis Mizuno
+    const IMG_MIZUNO_WAVE_BRANCO = 'https://scontent-gru2-2.xx.fbcdn.net/v/t39.30808-6/481043570_646455721266246_2744943016152142589_n.jpg?stp=c0.88.1080.1080a_dst-jpg_tt6&cstp=mx1080x1080&ctp=s206x206&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=714c7a&_nc_ohc=4B3oW18GcEgQ7kNvwGk2adV&_nc_oc=AdpT5jgGBjdnzM84KXg5cCzUCgWyUACXRcBu88_ZLyEaMcONv9-KYQJGJmdmqsQgdedD3IxCUBLSfjrpy41sI0nD&_nc_zt=23&_nc_ht=scontent-gru2-2.xx&_nc_gid=LFLPLEDBImD6R0mfZpUMOQ&_nc_ss=7b3a8&oh=00_AQVrvELxLJBdIGOqNG7tV_8-CafLomc602yIE3PbaWWkQg&oe=6B14E184';
+    const IMG_MIZUNO_SORAYAMA_PRATA = 'https://scontent-gru2-2.xx.fbcdn.net/v/t39.30808-6/481002611_646455657932919_7353688774257878454_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1347&ctp=s590x590&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=DZ9PotVbi_wQ7kNvwER9Wfu&_nc_oc=AdoR2iWg9MmuOXTGwFAGRMmz89F7-ZOVlV-57w2MEB4TVxu5iNwm_MneLgO8eVb3CIhZmSLzy9HK15k2sncql4vf&_nc_zt=23&_nc_ht=scontent-gru2-2.xx&_nc_gid=99Aarl8U20WiYb1qGTPm6A&_nc_ss=7b3a8&oh=00_AQXzjogp0fPPpRGNLqPmbNYS9cN5Op5g4WA_U0GyYNKdyg&oe=6B1508CC';
+    const IMG_MIZUNO_SORAYAMA_PRETO = 'https://scontent-gru2-2.xx.fbcdn.net/v/t39.30808-6/480965162_646455561266262_7443878909754228087_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1347&ctp=s590x590&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=UgsyrZQKGuAQ7kNvwGndEyv&_nc_oc=AdpGOhbpp-XVhPk1-cKc58hohR0vFNPHgHLr-Jr5tAUiDnBnQ7UgBXgRyPI2mbsWde1jgwo2OMzzlwT9Lz1CmmWD&_nc_zt=23&_nc_ht=scontent-gru2-2.xx&_nc_gid=99Aarl8U20WiYb1qGTPm6A&_nc_ss=7b3a8&oh=00_AQUly8jgqURrnzh8yPg1P0ITWjBQV5kFrSMeWIer3QpI-Q&oe=6B14E4EC';
+    const IMG_MIZUNO_SORAYAMA_BRANCO_DOURADO = 'https://scontent-gru2-2.xx.fbcdn.net/v/t39.30808-6/480608989_646455741266244_5881044684241505131_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1347&ctp=s590x590&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=3TskpHFa_qAQ7kNvwFihnf2&_nc_oc=AdrnPONN4fUU3JMJeI1yKotltq51kSvxB3ezlNKVKIQHpp98W-EHMwjSNeTW5xsWcEuxv3z-7TeXnFM9cY2PH4IH&_nc_zt=23&_nc_ht=scontent-gru2-2.xx&_nc_gid=99Aarl8U20WiYb1qGTPm6A&_nc_ss=7b3a8&oh=00_AQUKU0cW1TIxmsl97oQz-GTKIRg0Pa6YzUWVyCz7Jt6oUw&oe=6B14F8AC';
+
+    // Links Óculos
+    const IMG_OCULOS_PRETA_DOURADA = 'https://scontent-gru2-1.xx.fbcdn.net/v/t51.82787-15/812343035_18582223414067936_8898518228819291655_n.jpg?stp=c135.0.817.817a_dst-jpg_tt6&cstp=mx817x817&ctp=s206x206&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=714c7a&_nc_ohc=_3FvwqN81rgQ7kNvwG-ISgz&_nc_oc=AdpFhPLXOZpWbJFhKsj1uBi_uvmwT0xqarX1geVKMzaCL5qBbsHMWeufA10aJXUpgeHJs3CQ386uxSvFzTKT8s9q&_nc_zt=23&_nc_ht=scontent-gru2-1.xx&_nc_gid=r7c87-nOYOAjU6hw8S4NVQ&_nc_ss=7b3a8&oh=00_AQUn72UgitWJpSFYF-flmheR0zLYki_cQoWqedvnpDLiGA&oe=6B14F611';
+    const IMG_OCULOS_DOURADO_DOURADA = 'https://scontent-gru1-2.xx.fbcdn.net/v/t51.82787-15/812400703_18582223405067936_7979183928452548243_n.jpg?stp=c136.0.814.814a_dst-jpg_tt6&cstp=mx814x814&ctp=s206x206&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=714c7a&_nc_ohc=_lAJ4TFnPC4Q7kNvwHENDeP&_nc_oc=AdpUhDT0BpQuZq0zXLZjefSAIAIWnDWtPnuUAERU6KgssNygINYIG1WCFb-x90gIyRZqjbwatbGXkcrMp-ZLMvqO&_nc_zt=23&_nc_ht=scontent-gru1-2.xx&_nc_gid=2OuORuV7CLciN3GK-LlAhA&_nc_ss=7b3a8&oh=00_AQXUqAvE4_XvC4Cg3Q4uYYL4QC_7VSoZkD8PUT2L4I-iTQ&oe=6B1502D2';
+    const IMG_OCULOS_VINTAGE_PRETA_DOURADA = 'https://scontent-gru2-1.xx.fbcdn.net/v/t51.82787-15/813212439_18582223441067936_2942054266385141743_n.jpg?stp=dst-jpg_tt6&cstp=mx1086x817&ctp=s1086x817&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=UGtmvvrW8RkQ7kNvwGxXOsH&_nc_oc=Adoa-jM942GMbifXczsiayc1e8MNweAUzTRgi1TinkT4nt06muBwaDro444EzCLwqTpAg6kb7wS24V2gXsB-Zx3o&_nc_zt=23&_nc_ht=scontent-gru2-1.xx&_nc_gid=metxIOHGHk2OVzKg7VcaMQ&_nc_ss=7b3a8&oh=00_AQWqRV2tZCr7G1Pxuq33b17tsoerJHfp6BMK3ufWUZxAMA&oe=6B151EA5';
+    const IMG_OCULOS_VINTAGE_TRANSPARENTE_DOURADA = 'https://scontent-gru2-2.xx.fbcdn.net/v/t51.82787-15/812224208_18582223396067936_4450821751751090533_n.jpg?stp=c113.0.671.671a_dst-jpg_tt6&cstp=mx671x671&ctp=s206x206&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=714c7a&_nc_ohc=1WqnEPgyd5AQ7kNvwHJwXjO&_nc_oc=AdqKZnr1dMd1ZzePg_1b_qH7RvXfi9AA6RASdlJAxcv2SW5LONoylpmakwuKG_xJdjdtVBjt9VrtunDBAMnb3jq6&_nc_zt=23&_nc_ht=scontent-gru2-2.xx&_nc_gid=2OuORuV7CLciN3GK-LlAhA&_nc_ss=7b3a8&oh=00_AQXu_3OfaS6UTrr05q2p8ECryxTqdVSSnlSYWk8M5GcmzQ&oe=6B15158B';
+    const IMG_OCULOS_PREMIUM_1 = 'https://dcdn-us.mitiendanube.com/stores/007/630/688/products/gemini_generated_image_qz2hpyqz2hpyqz2h-64221ee6a63ea6056b17866393150329-1024-1024.webp';
+    const IMG_OCULOS_PREMIUM_BRANCO_AZUL = 'https://dcdn-us.mitiendanube.com/stores/007/630/688/products/gemini_generated_image_4f0uyk4f0uyk4f0u-a0d9a990cbc9d859dc17866393150999-480-0.webp';
+    const IMG_OCULOS_PREMIUM_PRETO_ROXO = 'https://dcdn-us.mitiendanube.com/stores/007/630/688/products/gemini_generated_image_psj4c4psj4c4psj4-7d17283064b5a52c9717866393152257-480-0.webp';
+
+    // Links Jaquetas
+    const IMG_JAQUETA_COLLEGE = 'https://dcdn-us.mitiendanube.com/stores/007/630/688/products/bc3ef900-9c0a-443b-8cab-919749a5c0cd-eef16be9287c57569217825025224224-1024-1024.webp';
+    const IMG_JAQUETA_COURO_1 = 'https://dcdn-us.mitiendanube.com/stores/007/630/688/products/gemini_generated_image_c7rl8gc7rl8gc7rl-2f91222e30c963296417855389393041-1024-1024.webp';
+    const IMG_JAQUETA_COURO_2 = 'https://dcdn-us.mitiendanube.com/stores/007/630/688/products/9ad35d54-19bc-4cd2-988b-e0f84dbe812f-copia-e17d93701412b1399517852541200150-480-0.webp';
+    const IMG_JAQUETA_BOMBER = 'https://dcdn-us.mitiendanube.com/stores/007/630/688/products/85cc3f6c-8047-4988-91a1-c0b2e443cb44-38549c4c4a6117efd217824930668026-1024-1024.webp';
+    const IMG_JAQUETA_OVERSIZE_1 = 'https://planoc.com.br/cdn/shop/files/02_103_0038_preto_frente.png?v=1786021998';
+    const IMG_JAQUETA_OVERSIZE_2 = 'https://acdn-us.mitiendanube.com/stores/002/509/909/products/a34aba4a91adfccce9a918e88403c637-2f4c552a68de62c7a217847484096149-480-0.webp';
+
+    // Links Calças
+    const IMG_CALCA_JOGADOR_CINZA_CLARO = 'https://scontent-gru2-1.xx.fbcdn.net/v/t51.82787-15/519087020_18054707858580635_5389787086769929173_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1914&ctp=s590x590&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=3NjgC2LaeC0Q7kNvwE2Z_bE&_nc_oc=AdqrVdehu8CejNxVkX3BMIdveyl--1tS8Ln42hMWEhrYNmKR3IKUwaZQqn0SCgMJZedjfhKvWyeVMVtJoJdByNjl&_nc_zt=23&_nc_ht=scontent-gru2-1.xx&_nc_gid=9Rfe39xu5EtzAWZ4hdjWew&_nc_ss=7b3a8&oh=00_AQWHKIuz8T-ZuFdIO7vr9AP_x0jtBbSArKLmsJrYNyh0Ow&oe=6B150EA6';
+    const IMG_CALCA_JOGADOR_CINZA_ESCURO = 'https://scontent-gru1-1.xx.fbcdn.net/v/t51.82787-15/519484190_18054707900580635_4387294141833793030_n.jpg?stp=c0.156.1440.1440a_dst-jpegr_tt6&cstp=mx1440x1440&ctp=s206x206&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=714c7a&_nc_ohc=nrQuqYH_1WYQ7kNvwEmF1rP&_nc_oc=AdqUmZg5e7gs-w2L3UDs5L24_fH40iFC0x02DnUf4cfzu8V8SKX9-LUdbVbcE34B2oDFHYsDW4crnq2YxUVoKQ11&_nc_zt=23&se=-1&_nc_ht=scontent-gru1-1.xx&_nc_gid=ER5ecU6NTm04ZNPr0uUCmA&_nc_ss=7b3a8&oh=00_AQWrTHQbfQFlmWEcXRnT_jFiE_cMNB246_mlo_vSh7zbdQ&oe=6B14F1D4';
+    const IMG_CALCA_SKINNY_CINZA = 'https://scontent-gru2-2.xx.fbcdn.net/v/t51.82787-15/519024596_18054707873580635_602988625978077840_n.jpg?stp=c0.156.1440.1440a_dst-jpegr_tt6&cstp=mx1440x1440&ctp=s206x206&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=714c7a&_nc_ohc=1k65ovdqE1cQ7kNvwEgYmvS&_nc_oc=Adqyg1PaGcB_-_TxwJyi-Zd5pFancvDenCb9Q_whA4Ig1fRouPcH31zzbY5PS9oieU26VXA2LC8QKDweNVyvITLE&_nc_zt=23&se=-1&_nc_ht=scontent-gru2-2.xx&_nc_gid=Vb4iRtvuvMUdRggjIs_DIQ&_nc_ss=7b3a8&oh=00_AQW85xaqXUpV83E56mkOsXjHx1YaHXsjTNFAt-NLU-TBmA&oe=6B14EF7D';
+    const IMG_CALCA_SKINNY_CINZA_PRETO = 'https://scontent-gru1-1.xx.fbcdn.net/v/t51.82787-15/517410763_18054707912580635_7367776977493798171_n.jpg?stp=c0.156.1440.1440a_dst-jpegr_tt6&cstp=mx1440x1440&ctp=s206x206&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=714c7a&_nc_ohc=8rTn3KGzsCQQ7kNvwFVm8es&_nc_oc=AdpXMCknW1tekj86ksZ5Bi9V8EmFQHYYdoss-JDalnyhpDwzYsJW30i-1DAKj0EvMOL1Ea7Ktsia2Nnq8rZVckpJ&_nc_zt=23&se=-1&_nc_ht=scontent-gru1-1.xx&_nc_gid=ER5ecU6NTm04ZNPr0uUCmA&_nc_ss=7b3a8&oh=00_AQWv6fAnwWvMNUUi_OGDU1lIaOsSlWRm0Y-5Bernm-UMOA&oe=6B150938';
+
+    // Links Kit Camisa e Bermudas
+    const IMG_KIT_CAMISA_BERMUDA_AZUL_BEGE = 'https://scontent-gru2-1.xx.fbcdn.net/v/t51.82787-15/857819312_18592567840067936_2473707517121996325_n.jpg?stp=dst-jpg_tt6&cstp=mx1264x1460&ctp=s590x590&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=YqN1ZYdGuxcQ7kNvwHm8-bP&_nc_oc=AdroxW8ppYiL7UdZUuRa7mGRmphnWYNI9y6RU_6vK0KDZZHQvbE-Xp1bbwzr_pX_HsQ_hNE72AL2406-fQgQGCqz&_nc_zt=23&_nc_ht=scontent-gru2-1.xx&_nc_gid=dcOHth2M1b64QBg9O3wRbQ&_nc_ss=7b3a8&oh=00_AQUL-sNyXb-EjFmkJ4M4yA549LjiuNPY5SyrdEXObd_oSQ&oe=6B152149';
+    const IMG_KIT_CAMISA_BERMUDA_MARROM_BEGE = 'https://scontent-gru1-1.xx.fbcdn.net/v/t51.82787-15/858098837_18592567870067936_6999024872172538981_n.jpg?stp=dst-jpg_tt6&cstp=mx1264x1460&ctp=s590x590&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=MFPxawnr0sAQ7kNvwEz5le7&_nc_oc=AdqPl7cEzIoPmGqy9uW2I4fouT3ibLKWw-95ZrvW9pTzlKx-ukOboY-ocsh7FeVHic5TWqHRN1Wpizg5_ELRJi-6&_nc_zt=23&_nc_ht=scontent-gru1-1.xx&_nc_gid=dcOHth2M1b64QBg9O3wRbQ&_nc_ss=7b3a8&oh=00_AQUjjjzZgS7gOJ9VvOD_T8hGyjxnO3Gu5StGhpCPclOCsg&oe=6B150D1D';
+    const IMG_KIT_CAMISA_BERMUDA_PRETA_BEGE = 'https://scontent-gru1-1.xx.fbcdn.net/v/t51.82787-15/858320092_18592567903067936_8185648964550542136_n.jpg?stp=dst-jpg_tt6&cstp=mx1264x1460&ctp=s590x590&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=0QY3rIbgAXQQ7kNvwHEr_B8&_nc_oc=Adr3jpUfJUKS-pqsiBIA77Be9a4I92e-FoZsOk8TtcAweNUPZJO70K9AAJYZVCMmQvizCZ3_eLyt-yhQxEQbLfas&_nc_zt=23&_nc_ht=scontent-gru1-1.xx&_nc_gid=dcOHth2M1b64QBg9O3wRbQ&_nc_ss=7b3a8&oh=00_AQVlfn6vJLZrjZsvS0yXgROjrPjF19C1B5KgY8oMOMtxMw&oe=6B1501B6';
+    const IMG_KIT_CAMISA_BERMUDA_BEGE_BEGE = 'https://scontent-gru2-2.xx.fbcdn.net/v/t51.82787-15/859087600_18592567849067936_9083560382296798098_n.jpg?stp=dst-jpg_tt6&cstp=mx1264x1460&ctp=s590x590&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=2IzKefJRj18Q7kNvwG_BEr8&_nc_oc=AdpPHH92omVBpM_Li_3nQNYDdCoLrU_gQSrrG9El-IP0uuC79Diu4EfO_qhhLnDSVinlq-btMpTFuZoWurAsrP3z&_nc_zt=23&_nc_ht=scontent-gru2-2.xx&_nc_gid=dcOHth2M1b64QBg9O3wRbQ&_nc_ss=7b3a8&oh=00_AQV6ZGs7sEd5H7Esuq1vtEtrAZ5FBZGlhDqXqtdb0_cs8g&oe=6B14FF2B';
+
+    const SNEAKER_SIZES = ['38', '39', '40', '41', '42', '43', '44', '45', '46'];
+    const PANTS_SIZES_42_50 = ['42', '44', '46', '48', '50'];
+
+    // Dados dos Produtos
     const productsData = {
       polo: {
         title: 'Polo Old Money',
-        price: 'R$ 89,90',
+        unitPrice: 89.90,
         sizes: ['P', 'M', 'G', 'GG'],
         colors: [
           { name: 'Doce de leite', img: 'img-polooldmoney/POLO OLD MONEY.jpg', type: 'text' },
@@ -348,7 +642,7 @@
       },
       calca: {
         title: 'Calça De Alfaiataria',
-        price: 'R$ 194,90',
+        unitPrice: 194.90,
         sizes: ['40', '42', '44', '46', '48', '50'],
         colors: [
           { name: 'Branca', img: 'img-calcadealfaiataria/Calça de alfaiataria com ajuste lateral.jpg', swatch: '#f7f7f7' }
@@ -356,7 +650,7 @@
       },
       jaqueta: {
         title: 'Jaqueta Chicago',
-        price: 'R$ 179,90',
+        unitPrice: 179.90,
         sizes: ['P', 'M', 'G', 'GG'],
         colors: [
           { name: 'Preta', img: 'img-jaquetachicago/Jaqueta Chicago - frente.jpg', swatch: '#111111' }
@@ -364,7 +658,7 @@
       },
       kitzara: {
         title: 'Kit Zara',
-        price: 'R$ 139,90',
+        unitPrice: 139.90,
         sizes: ['P', 'M', 'G', 'GG'],
         colors: [
           { name: 'Azul+bege', img: 'img-kitzara/Short-Zara-Azul.jpg', type: 'text' },
@@ -372,12 +666,689 @@
           { name: 'Preto+Branco', img: 'img-kitzara/Short-Zara-Preto.jpg', type: 'text' },
           { name: 'Rosa+Azul Escuro', img: 'img-kitzara/Short-Zara-Rosa.jpg', type: 'text' }
         ]
+      },
+      // Kit Camisa e Bermudas (2 linhas de tamanho: Camisa P ao GG / Short 38 ao 44)
+      'kit-camisa-e-bermudas': {
+        title: 'Kit Camisa e Bermudas',
+        unitPrice: 159.99,
+        sizeGroups: [
+          { label: 'Camisa', options: ['P', 'M', 'G', 'GG'] },
+          { label: 'Short', options: ['38', '40', '42', '44'] }
+        ],
+        colors: [
+          { name: 'Camisa Azul + Short Bege', img: IMG_KIT_CAMISA_BERMUDA_AZUL_BEGE, type: 'text' },
+          { name: 'Camisa Marrom + Short Bege', img: IMG_KIT_CAMISA_BERMUDA_MARROM_BEGE, type: 'text' },
+          { name: 'Camisa Preta + Short Bege', img: IMG_KIT_CAMISA_BERMUDA_PRETA_BEGE, type: 'text' },
+          { name: 'Camisa Bege + Short Bege', img: IMG_KIT_CAMISA_BERMUDA_BEGE_BEGE, type: 'text' }
+        ]
+      },
+      // Calças (Jogador e Skinny)
+      'calca-de-jogador': {
+        title: 'Calça de Jogador',
+        unitPrice: 120.99,
+        sizes: PANTS_SIZES_42_50,
+        colors: [
+          { name: 'Cinza Claro', img: IMG_CALCA_JOGADOR_CINZA_CLARO, type: 'text' },
+          { name: 'Cinza Escuro', img: IMG_CALCA_JOGADOR_CINZA_ESCURO, type: 'text' }
+        ]
+      },
+      'calca-skinny': {
+        title: 'Calça Skinny',
+        unitPrice: 120.99,
+        sizes: PANTS_SIZES_42_50,
+        colors: [
+          { name: 'Cinza', img: IMG_CALCA_SKINNY_CINZA, type: 'text' },
+          { name: 'Cinza com Preto', img: IMG_CALCA_SKINNY_CINZA_PRETO, type: 'text' }
+        ]
+      },
+      // Air Force
+      'air-force-vinho-branco': {
+        title: 'Air force vinho e branco',
+        unitPrice: 299.99,
+        sizes: SNEAKER_SIZES,
+        colors: [
+          { name: 'Vinho e branco', img: IMG_AF_VINHO_BRANCO, type: 'text' },
+          { name: 'Branco', img: IMG_AF_BRANCO, swatch: '#f7f7f7' },
+          { name: 'Preto e branco', img: IMG_AF_PRETO_BRANCO, type: 'text' }
+        ]
+      },
+      'air-force-branco': {
+        title: 'Air force branco',
+        unitPrice: 299.99,
+        sizes: SNEAKER_SIZES,
+        colors: [
+          { name: 'Branco', img: IMG_AF_BRANCO, swatch: '#f7f7f7' },
+          { name: 'Vinho e branco', img: IMG_AF_VINHO_BRANCO, type: 'text' },
+          { name: 'Preto e branco', img: IMG_AF_PRETO_BRANCO, type: 'text' }
+        ]
+      },
+      'air-force-preto-branco': {
+        title: 'Air force preto e branco',
+        unitPrice: 299.99,
+        sizes: SNEAKER_SIZES,
+        colors: [
+          { name: 'Preto e branco', img: IMG_AF_PRETO_BRANCO, type: 'text' },
+          { name: 'Vinho e branco', img: IMG_AF_VINHO_BRANCO, type: 'text' },
+          { name: 'Branco', img: IMG_AF_BRANCO, swatch: '#f7f7f7' }
+        ]
+      },
+      // Tênis Zara
+      'zara-velcro-preto-branco': {
+        title: 'Tênis Zara Velcro Preto e Branco',
+        unitPrice: 499.99,
+        sizes: SNEAKER_SIZES,
+        galleryPhotos: [IMG_ZARA_VELCRO_1, IMG_ZARA_VELCRO_2],
+        colors: [
+          { name: 'Preto e Branco', img: IMG_ZARA_VELCRO_1, type: 'text' }
+        ]
+      },
+      'zara-esportivo-multicolor': {
+        title: 'Tênis Zara Esportivo Multicolor',
+        unitPrice: 499.99,
+        sizes: SNEAKER_SIZES,
+        colors: [
+          { name: 'Multicolor', img: IMG_ZARA_MULTICOLOR, type: 'text' }
+        ]
+      },
+      'zara-plataforma-branco': {
+        title: 'Tênis Zara Plataforma',
+        unitPrice: 499.99,
+        sizes: SNEAKER_SIZES,
+        colors: [
+          { name: 'Branca', img: IMG_ZARA_PLATAFORMA, swatch: '#f7f7f7' }
+        ]
+      },
+      // Tênis Mizuno
+      'mizuno-wave-branco': {
+        title: 'Mizuno Wave Esportivo',
+        unitPrice: 299.99,
+        sizes: SNEAKER_SIZES,
+        colors: [
+          { name: 'Branca', img: IMG_MIZUNO_WAVE_BRANCO, swatch: '#f7f7f7' }
+        ]
+      },
+      'mizuno-sorayama': {
+        title: 'Mizuno Sorayama',
+        unitPrice: 299.99,
+        sizes: SNEAKER_SIZES,
+        colors: [
+          { name: 'Prata', img: IMG_MIZUNO_SORAYAMA_PRATA, swatch: '#bfc3c7' },
+          { name: 'Preta', img: IMG_MIZUNO_SORAYAMA_PRETO, swatch: '#111111' },
+          { name: 'Branca e Dourada', img: IMG_MIZUNO_SORAYAMA_BRANCO_DOURADO, type: 'text' }
+        ]
+      },
+      // Óculos
+      'oculos-linha-premium': {
+        title: 'Óculos Linha Premium',
+        unitPrice: 150.00,
+        sizes: ['Único'],
+        colors: [
+          { name: 'Modelo Principal', img: IMG_OCULOS_PREMIUM_1, type: 'text' },
+          { name: 'Armação Branca e Lente Azul', img: IMG_OCULOS_PREMIUM_BRANCO_AZUL, type: 'text' },
+          { name: 'Armação Preta e Lentes Roxas', img: IMG_OCULOS_PREMIUM_PRETO_ROXO, type: 'text' }
+        ]
+      },
+      'oculos-vintage': {
+        title: 'Óculos Vintage',
+        unitPrice: 189.99,
+        sizes: ['Único'],
+        colors: [
+          { name: 'Lente Preta Armação Dourada', img: IMG_OCULOS_PRETA_DOURADA, type: 'text' },
+          { name: 'Lente Dourado Armação Dourada', img: IMG_OCULOS_DOURADO_DOURADA, type: 'text' },
+          { name: 'Vintage Lente Preta Armação Dourada', img: IMG_OCULOS_VINTAGE_PRETA_DOURADA, type: 'text' },
+          { name: 'Lente Transparente Armação Dourada', img: IMG_OCULOS_VINTAGE_TRANSPARENTE_DOURADA, type: 'text' }
+        ]
+      },
+      // Jaquetas
+      'jaqueta-college': {
+        title: 'Jaqueta College',
+        unitPrice: 400.00,
+        sizes: ['M', 'G', 'GG'],
+        colors: [
+          { name: 'Preta', img: IMG_JAQUETA_COLLEGE, swatch: '#111111' }
+        ]
+      },
+      'jaqueta-couro': {
+        title: 'Jaqueta Couro',
+        unitPrice: 300.00,
+        sizes: ['M', 'G', 'GG'],
+        galleryPhotos: [IMG_JAQUETA_COURO_1, IMG_JAQUETA_COURO_2],
+        colors: [
+          { name: 'Preta', img: IMG_JAQUETA_COURO_1, swatch: '#111111' }
+        ]
+      },
+      'jaqueta-bomber-impermeavel': {
+        title: 'Jaqueta Bomber Impermeável',
+        unitPrice: 249.00,
+        sizes: ['M'],
+        colors: [
+          { name: 'Bege', img: IMG_JAQUETA_BOMBER, swatch: '#d6c5ae' }
+        ]
+      },
+      'jaqueta-oversize': {
+        title: 'Jaqueta Oversize',
+        unitPrice: 230.00,
+        sizes: ['G', 'XG'],
+        galleryPhotos: [IMG_JAQUETA_OVERSIZE_1, IMG_JAQUETA_OVERSIZE_2],
+        colors: [
+          { name: 'Preto', img: IMG_JAQUETA_OVERSIZE_1, swatch: '#111111' }
+        ]
       }
     };
 
+    // Configuração do Quadrado Flutuante Compacto das Categorias
+    const categoryHoverConfig = {
+      tenis: {
+        caption: 'TÊNIS',
+        defaultImg: IMG_AF_VINHO_BRANCO,
+        items: [
+          {
+            label: 'Air Force',
+            sneakerKey: 'air-force',
+            previewImg: IMG_AF_VINHO_BRANCO
+          },
+          {
+            label: 'Tênis Zara',
+            sneakerKey: 'tenis-zara',
+            previewImg: IMG_ZARA_VELCRO_1
+          },
+          {
+            label: 'TENIS MIZUNO',
+            sneakerKey: 'tenis-mizuno',
+            previewImg: IMG_MIZUNO_SORAYAMA_PRATA
+          }
+        ]
+      },
+      jaqueta: {
+        caption: 'JAQUETAS',
+        defaultImg: IMG_JAQUETA_COLLEGE,
+        items: [
+          {
+            label: 'College',
+            sneakerKey: 'jaqueta-college-cat',
+            previewImg: IMG_JAQUETA_COLLEGE
+          },
+          {
+            label: 'Couro',
+            sneakerKey: 'jaqueta-couro-cat',
+            previewImg: IMG_JAQUETA_COURO_1
+          },
+          {
+            label: 'Impermeável',
+            sneakerKey: 'jaqueta-impermeavel-cat',
+            previewImg: IMG_JAQUETA_BOMBER
+          },
+          {
+            label: 'Oversized',
+            sneakerKey: 'jaqueta-oversized-cat',
+            previewImg: IMG_JAQUETA_OVERSIZE_1
+          }
+        ]
+      },
+      acessorios: {
+        caption: 'ACESSÓRIOS',
+        defaultImg: IMG_OCULOS_PREMIUM_1,
+        items: [
+          {
+            label: 'Óculos',
+            sneakerKey: 'oculos',
+            previewImg: IMG_OCULOS_PREMIUM_1
+          }
+        ]
+      },
+      calca: {
+        caption: 'CALÇAS',
+        defaultImg: IMG_CALCA_JOGADOR_CINZA_CLARO,
+        items: [
+          {
+            label: 'Calça de Jogador',
+            sneakerKey: 'calca-jogador-cat',
+            previewImg: IMG_CALCA_JOGADOR_CINZA_CLARO
+          },
+          {
+            label: 'Calça Skinny',
+            sneakerKey: 'calca-skinny-cat',
+            previewImg: IMG_CALCA_SKINNY_CINZA
+          }
+        ]
+      },
+      polo: {
+        caption: 'POLOS',
+        defaultImg: 'img-polooldmoney/POLO OLD MONEY.jpg',
+        items: [
+          { label: 'Polo Old Money', productKey: 'polo', previewImg: 'img-polooldmoney/POLO OLD MONEY.jpg' },
+          { label: 'Polo Bege', productKey: 'polo', previewImg: 'img-polooldmoney/POLO OLD MONEY-BEGGE.jpg' },
+          { label: 'Polo Preta', productKey: 'polo', previewImg: 'img-polooldmoney/POLO OLD MONEY-PRETA.jpg' }
+        ]
+      },
+      camisa: {
+        caption: 'KIT CAMISA E BERMUDAS',
+        defaultImg: IMG_KIT_CAMISA_BERMUDA_AZUL_BEGE,
+        items: [
+          {
+            label: 'Kit Camisa e Bermudas',
+            sneakerKey: 'kit-camisa-bermudas-cat',
+            previewImg: IMG_KIT_CAMISA_BERMUDA_AZUL_BEGE
+          }
+        ]
+      }
+    };
+
+    // Galerias exclusivas por categoria
+    const sneakersGalleryData = {
+      'air-force': {
+        title: 'Air Force',
+        subtitle: 'Selecione o modelo para escolher tamanho (38 ao 46) e cor',
+        items: [
+          {
+            productKey: 'air-force-vinho-branco',
+            title: 'Air force vinho e branco',
+            price: 'R$ 299,99',
+            installments: 'ou 6x de R$ 50,00 sem juros',
+            coverImg: IMG_AF_VINHO_BRANCO
+          },
+          {
+            productKey: 'air-force-branco',
+            title: 'Air force branco',
+            price: 'R$ 299,99',
+            installments: 'ou 6x de R$ 50,00 sem juros',
+            coverImg: IMG_AF_BRANCO
+          },
+          {
+            productKey: 'air-force-preto-branco',
+            title: 'Air force preto e branco',
+            price: 'R$ 299,99',
+            installments: 'ou 6x de R$ 50,00 sem juros',
+            coverImg: IMG_AF_PRETO_BRANCO
+          }
+        ]
+      },
+      'tenis-zara': {
+        title: 'Tênis Zara',
+        subtitle: 'Selecione o modelo para escolher tamanho (38 ao 46) e ver detalhes',
+        items: [
+          {
+            productKey: 'zara-velcro-preto-branco',
+            title: 'Tênis Zara Velcro Preto e Branco',
+            price: 'R$ 499,99',
+            installments: 'ou 6x de R$ 83,33 sem juros',
+            coverImg: IMG_ZARA_VELCRO_1
+          },
+          {
+            productKey: 'zara-esportivo-multicolor',
+            title: 'Tênis Zara Esportivo Multicolor',
+            price: 'R$ 499,99',
+            installments: 'ou 6x de R$ 83,33 sem juros',
+            coverImg: IMG_ZARA_MULTICOLOR
+          },
+          {
+            productKey: 'zara-plataforma-branco',
+            title: 'Tênis Zara Plataforma Branco',
+            price: 'R$ 499,99',
+            installments: 'ou 6x de R$ 83,33 sem juros',
+            coverImg: IMG_ZARA_PLATAFORMA
+          }
+        ]
+      },
+      'tenis-mizuno': {
+        title: 'TENIS MIZUNO',
+        subtitle: 'Selecione o modelo para escolher tamanho (38 ao 46) e cor',
+        items: [
+          {
+            productKey: 'mizuno-wave-branco',
+            title: 'Mizuno Wave Esportivo Branco',
+            price: 'R$ 299,99',
+            installments: 'ou 6x de R$ 50,00 sem juros',
+            coverImg: IMG_MIZUNO_WAVE_BRANCO
+          },
+          {
+            productKey: 'mizuno-sorayama',
+            title: 'Mizuno Sorayama (3 Cores)',
+            price: 'R$ 299,99',
+            installments: 'ou 6x de R$ 50,00 sem juros',
+            coverImg: IMG_MIZUNO_SORAYAMA_PRATA
+          }
+        ]
+      },
+      'oculos': {
+        title: 'Óculos',
+        subtitle: 'Clique em qualquer opção para escolher modelo, lente e armação',
+        items: [
+          {
+            productKey: 'oculos-linha-premium',
+            title: 'Óculos Linha Premium',
+            price: 'R$ 150,00',
+            installments: 'ou 3x de R$ 50,00 sem juros',
+            coverImg: IMG_OCULOS_PREMIUM_1
+          },
+          {
+            productKey: 'oculos-vintage',
+            title: 'Óculos Vintage',
+            price: 'R$ 189,99',
+            installments: 'ou 3x de R$ 63,33 sem juros',
+            coverImg: IMG_OCULOS_PRETA_DOURADA
+          }
+        ]
+      },
+      'jaqueta-college-cat': {
+        title: 'Jaqueta College',
+        subtitle: 'Cor Preta • Tamanhos M ao GG',
+        items: [
+          {
+            productKey: 'jaqueta-college',
+            title: 'Jaqueta College Preta',
+            price: 'R$ 400,00',
+            installments: 'ou 6x de R$ 66,67 sem juros',
+            coverImg: IMG_JAQUETA_COLLEGE
+          }
+        ]
+      },
+      'jaqueta-couro-cat': {
+        title: 'Jaqueta Couro',
+        subtitle: 'Cor Preta • Tamanhos M ao GG',
+        items: [
+          {
+            productKey: 'jaqueta-couro',
+            title: 'Jaqueta Couro Preta',
+            price: 'R$ 300,00',
+            installments: 'ou 6x de R$ 50,00 sem juros',
+            coverImg: IMG_JAQUETA_COURO_1
+          }
+        ]
+      },
+      'jaqueta-impermeavel-cat': {
+        title: 'Jaqueta Bomber Impermeável',
+        subtitle: 'Cor Bege • Tamanho M',
+        items: [
+          {
+            productKey: 'jaqueta-bomber-impermeavel',
+            title: 'Jaqueta Bomber Impermeável Bege',
+            price: 'R$ 249,00',
+            installments: 'ou 4x de R$ 62,25 sem juros',
+            coverImg: IMG_JAQUETA_BOMBER
+          }
+        ]
+      },
+      'jaqueta-oversized-cat': {
+        title: 'Jaqueta Oversize',
+        subtitle: 'Cor Preto • Tamanhos G ou XG',
+        items: [
+          {
+            productKey: 'jaqueta-oversize',
+            title: 'Jaqueta Oversize Preta',
+            price: 'R$ 230,00',
+            installments: 'ou 4x de R$ 57,50 sem juros',
+            coverImg: IMG_JAQUETA_OVERSIZE_1
+          }
+        ]
+      },
+      'calca-jogador-cat': {
+        title: 'Calça de Jogador',
+        subtitle: 'Tamanhos 42 ao 50 • Cinza Claro e Cinza Escuro',
+        items: [
+          {
+            productKey: 'calca-de-jogador',
+            title: 'Calça de Jogador',
+            price: 'R$ 120,99',
+            installments: 'ou 3x de R$ 40,33 sem juros',
+            coverImg: IMG_CALCA_JOGADOR_CINZA_CLARO
+          }
+        ]
+      },
+      'calca-skinny-cat': {
+        title: 'Calça Skinny',
+        subtitle: 'Tamanhos 42 ao 50 • Cinza e Cinza com Preto',
+        items: [
+          {
+            productKey: 'calca-skinny',
+            title: 'Calça Skinny',
+            price: 'R$ 120,99',
+            installments: 'ou 3x de R$ 40,33 sem juros',
+            coverImg: IMG_CALCA_SKINNY_CINZA
+          }
+        ]
+      },
+      'kit-camisa-bermudas-cat': {
+        title: 'Kit Camisa e Bermudas',
+        subtitle: 'Camisa P ao GG • Short 38 ao 44',
+        items: [
+          {
+            productKey: 'kit-camisa-e-bermudas',
+            title: 'Kit Camisa e Bermudas',
+            price: 'R$ 159,99',
+            installments: 'ou 3x de R$ 53,33 sem juros',
+            coverImg: IMG_KIT_CAMISA_BERMUDA_AZUL_BEGE
+          }
+        ]
+      }
+    };
+
+    const categoryBar = document.getElementById('categoryBar');
+    const hoverBox = document.getElementById('categoryHoverBox');
+    const hoverBoxLinks = document.getElementById('hoverBoxLinks');
+    const hoverBoxImg = document.getElementById('hoverBoxImg');
+    const hoverBoxCaption = document.getElementById('hoverBoxCaption');
+    const sneakerGalleryView = document.getElementById('sneakerGalleryView');
+    const sneakerGalleryTitle = document.getElementById('sneakerGalleryTitle');
+    const sneakerGallerySubtitle = document.getElementById('sneakerGallerySubtitle');
+    const sneakerPhotosGrid = document.getElementById('sneakerPhotosGrid');
+    const storefrontView = document.getElementById('storefrontView');
+    const cartView = document.getElementById('cartView');
     const productModal = document.getElementById('productModal');
+    const modalPhotoNextBtn = document.getElementById('modalPhotoNextBtn');
+
+    let closeHoverTimeout = null;
+    let modalPhotoList = [];
+    let modalPhotoIndex = 0;
+
+    function syncModalArrow() {
+      if (modalPhotoList.length > 1) {
+        modalPhotoNextBtn.classList.add('visible');
+      } else {
+        modalPhotoNextBtn.classList.remove('visible');
+      }
+    }
+
+    modalPhotoNextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (modalPhotoList.length > 1) {
+        modalPhotoIndex = (modalPhotoIndex + 1) % modalPhotoList.length;
+        modalProductImg.src = modalPhotoList[modalPhotoIndex];
+      }
+    });
+
+    function showOnlySection(targetSection) {
+      productModal.classList.remove('active');
+      storefrontView.style.display = targetSection === 'storefront' ? 'block' : 'none';
+      cartView.classList.toggle('active', targetSection === 'cart');
+      sneakerGalleryView.classList.toggle('active', targetSection === 'sneakers');
+    }
+
+    function openSneakerOnlyGallery(sneakerKey) {
+      const info = sneakersGalleryData[sneakerKey];
+      if (!info) return;
+
+      hideCategoryHoverBox();
+      sneakerGalleryTitle.textContent = info.title;
+      sneakerGallerySubtitle.textContent = info.subtitle;
+      sneakerPhotosGrid.innerHTML = '';
+
+      info.items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'sneaker-showcase-card';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+
+        const mediaBox = document.createElement('div');
+        mediaBox.className = 'sneaker-cover-box';
+
+        const img = document.createElement('img');
+        img.src = item.coverImg;
+        img.alt = item.title;
+
+        mediaBox.appendChild(img);
+
+        const infoBox = document.createElement('div');
+        infoBox.className = 'sneaker-card-info';
+
+        const nameEl = document.createElement('h3');
+        nameEl.textContent = item.title;
+
+        const priceEl = document.createElement('div');
+        priceEl.className = 'sneaker-card-price';
+        priceEl.textContent = item.price;
+
+        const instEl = document.createElement('p');
+        instEl.className = 'sneaker-card-installments';
+        instEl.textContent = item.installments;
+
+        infoBox.appendChild(nameEl);
+        infoBox.appendChild(priceEl);
+        infoBox.appendChild(instEl);
+
+        card.appendChild(mediaBox);
+        card.appendChild(infoBox);
+
+        const triggerModal = () => openModalWithProduct(item.productKey);
+        card.addEventListener('click', triggerModal);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerModal();
+          }
+        });
+
+        sneakerPhotosGrid.appendChild(card);
+      });
+
+      showOnlySection('sneakers');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function renderHoverBox(catKey, triggerEl) {
+      const cfg = categoryHoverConfig[catKey];
+      if (!cfg) {
+        hideCategoryHoverBox();
+        return;
+      }
+
+      clearTimeout(closeHoverTimeout);
+      hoverBoxLinks.innerHTML = '';
+      hoverBoxImg.src = cfg.defaultImg;
+      hoverBoxImg.alt = cfg.caption;
+      hoverBoxCaption.textContent = cfg.caption;
+
+      cfg.items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hover-box-link-btn';
+        btn.textContent = item.label;
+
+        btn.addEventListener('mouseenter', () => {
+          hoverBoxImg.src = item.previewImg;
+          hoverBoxImg.alt = item.label;
+        });
+
+        btn.addEventListener('click', () => {
+          if (item.sneakerKey) {
+            openSneakerOnlyGallery(item.sneakerKey);
+          } else if (item.productKey) {
+            hideCategoryHoverBox();
+            showOnlySection('storefront');
+            openModalWithProduct(item.productKey);
+          }
+        });
+
+        hoverBoxLinks.appendChild(btn);
+      });
+
+      const barRect = categoryBar.getBoundingClientRect();
+      const itemRect = triggerEl.getBoundingClientRect();
+      const boxWidth = 340;
+      let leftPos = (itemRect.left - barRect.left) + (itemRect.width / 2) - (boxWidth / 2);
+      const maxLeft = barRect.width - boxWidth - 12;
+      if (leftPos < 12) leftPos = 12;
+      if (leftPos > maxLeft) leftPos = Math.max(12, maxLeft);
+
+      hoverBox.style.left = `${leftPos}px`;
+      hoverBox.classList.add('active');
+    }
+
+    function hideCategoryHoverBox() {
+      hoverBox.classList.remove('active');
+    }
+
+    document.querySelectorAll('.cat-item[data-dropdown]').forEach(item => {
+      item.addEventListener('mouseenter', () => {
+        renderHoverBox(item.dataset.dropdown, item);
+      });
+      item.addEventListener('mouseleave', () => {
+        closeHoverTimeout = setTimeout(() => {
+          if (!hoverBox.matches(':hover')) {
+            hideCategoryHoverBox();
+          }
+        }, 120);
+      });
+    });
+
+    hoverBox.addEventListener('mouseenter', () => {
+      clearTimeout(closeHoverTimeout);
+    });
+
+    hoverBox.addEventListener('mouseleave', () => {
+      closeHoverTimeout = setTimeout(hideCategoryHoverBox, 120);
+    });
+
+    document.getElementById('backFromSneakersBtn').addEventListener('click', () => {
+      showOnlySection('storefront');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Controles de Carrossel + Seta Lateral + Favorito em cada Card
+    document.querySelectorAll('.product-card').forEach(card => {
+      const slides = card.querySelectorAll('.slide');
+      const nextBtn = card.querySelector('.media-next-btn');
+      const wishBtn = card.querySelector('.wishlist-btn');
+      let currentSlide = 0;
+
+      function goToSlide(nextIndex) {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = nextIndex % slides.length;
+        slides[currentSlide].classList.add('active');
+      }
+
+      setInterval(() => {
+        if (!card.matches(':hover')) {
+          goToSlide(currentSlide + 1);
+        }
+      }, 3200);
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToSlide(currentSlide + 1);
+        });
+      }
+
+      if (wishBtn) {
+        wishBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          wishBtn.classList.toggle('active');
+          const icon = wishBtn.querySelector('i');
+          if (wishBtn.classList.contains('active')) {
+            icon.classList.remove('fa-regular');
+            icon.classList.add('fa-solid');
+          } else {
+            icon.classList.remove('fa-solid');
+            icon.classList.add('fa-regular');
+          }
+        });
+      }
+    });
+
     const closeProductModal = document.getElementById('closeProductModal');
-    const openProductBtns = document.querySelectorAll('.open-product-modal');
+    const quickViewBtns = document.querySelectorAll('.quick-view-btn');
+    const buyNowBtns = document.querySelectorAll('.buy-now-btn');
     const modalProductImg = document.getElementById('modalProductImg');
     const modalProductTitle = document.getElementById('modalProductTitle');
     const modalProductPrice = document.getElementById('modalProductPrice');
@@ -388,38 +1359,186 @@
     const qtyMinus = document.getElementById('qtyMinus');
     const qtyPlus = document.getElementById('qtyPlus');
     const qtyValue = document.getElementById('qtyValue');
+    const modalConfirmBuyBtn = document.getElementById('modalConfirmBuyBtn');
 
-    let quantity = 1;
+    const cartItemsWrapper = document.getElementById('cartItemsWrapper');
+    const cartEmptyState = document.getElementById('cartEmptyState');
+    const cartCheckoutGrid = document.getElementById('cartCheckoutGrid');
+
+    let currentProductKey = 'polo';
+    let modalQuantity = 1;
+    let cartState = {
+      active: true,
+      title: 'Polo Old Money',
+      size: 'P',
+      color: 'Doce de leite',
+      img: 'img-polooldmoney/POLO OLD MONEY.jpg',
+      unitPrice: 89.90,
+      qty: 1,
+      shippingCost: null
+    };
+
+    function formatBRL(value) {
+      return 'R$ ' + value.toFixed(2).replace('.', ',');
+    }
+
+    function getDefaultSizeSummary(data) {
+      if (Array.isArray(data.sizeGroups) && data.sizeGroups.length > 0) {
+        return data.sizeGroups
+          .map(g => `${g.label} ${g.options[0]}`)
+          .join(' / ');
+      }
+      return data.sizes[0];
+    }
+
+    function updateCartSummary() {
+      const subtotal = cartState.unitPrice * cartState.qty;
+      const shipping = cartState.shippingCost !== null ? cartState.shippingCost : 0;
+      const total = subtotal + shipping;
+      const parcelas = (total / 3).toFixed(2).replace('.', ',');
+
+      document.getElementById('cartStaticImg').src = cartState.img;
+      document.getElementById('cartStaticImg').alt = cartState.title;
+      document.getElementById('cartItemTitle').textContent = cartState.title;
+      document.getElementById('cartItemVariant').textContent = `(${cartState.size}, ${cartState.color})`;
+      document.getElementById('cartQtyNumber').textContent = cartState.qty;
+      document.getElementById('cartUnitPrice').textContent = formatBRL(cartState.unitPrice);
+      document.getElementById('cartSubtotalPrice').textContent = formatBRL(subtotal);
+
+      document.getElementById('summarySubtotal').textContent = formatBRL(subtotal);
+
+      const shippingEl = document.getElementById('summaryShipping');
+      if (cartState.shippingCost === null) {
+        shippingEl.textContent = 'Calcule para ver';
+        shippingEl.className = 'shipping-pending';
+      } else if (cartState.shippingCost === 0) {
+        shippingEl.textContent = 'Grátis';
+        shippingEl.className = 'shipping-free';
+      } else {
+        shippingEl.textContent = formatBRL(cartState.shippingCost);
+        shippingEl.className = 'shipping-value';
+      }
+
+      document.getElementById('summaryTotal').textContent = formatBRL(total);
+      document.getElementById('summaryInstallments').textContent = `Ou até 3 x de R$ ${parcelas} sem juros`;
+    }
+
+    function openCartPage() {
+      showOnlySection('cart');
+      cartState.active = true;
+      cartItemsWrapper.style.display = 'block';
+      cartCheckoutGrid.style.display = 'grid';
+      cartEmptyState.style.display = 'none';
+      updateCartSummary();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openStorefrontPage() {
+      showOnlySection('storefront');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function addDefaultProductToCartAndOpen(productKey) {
+      const data = productsData[productKey];
+      if (!data) return;
+
+      cartState = {
+        active: true,
+        title: data.title,
+        size: getDefaultSizeSummary(data),
+        color: data.colors[0].name,
+        img: data.colors[0].img,
+        unitPrice: data.unitPrice,
+        qty: 1,
+        shippingCost: null
+      };
+
+      document.getElementById('cepInput').value = '';
+      document.getElementById('shippingFeedback').textContent = '';
+      openCartPage();
+    }
 
     function openModalWithProduct(productKey) {
       const data = productsData[productKey];
       if (!data) return;
 
-      quantity = 1;
-      qtyValue.textContent = quantity;
+      currentProductKey = productKey;
+      modalQuantity = 1;
+      qtyValue.textContent = modalQuantity;
+
+      modalPhotoList = Array.isArray(data.galleryPhotos) && data.galleryPhotos.length > 0
+        ? data.galleryPhotos
+        : [];
+      modalPhotoIndex = 0;
 
       modalProductTitle.textContent = data.title;
-      modalProductPrice.textContent = data.price;
-      modalProductImg.src = data.colors[0].img;
+      modalProductPrice.textContent = formatBRL(data.unitPrice);
+      modalProductImg.src = modalPhotoList.length > 0 ? modalPhotoList[0] : data.colors[0].img;
       modalProductImg.alt = data.title;
+      syncModalArrow();
 
-      // Renderiza Tamanhos
       modalSizeOptions.innerHTML = '';
-      selectedSizeText.textContent = data.sizes[0];
-      data.sizes.forEach((size, index) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `size-btn${index === 0 ? ' active' : ''}`;
-        btn.textContent = size;
-        btn.addEventListener('click', () => {
-          modalSizeOptions.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          selectedSizeText.textContent = size;
-        });
-        modalSizeOptions.appendChild(btn);
-      });
 
-      // Renderiza Cores
+      if (Array.isArray(data.sizeGroups) && data.sizeGroups.length > 0) {
+        modalSizeOptions.className = 'size-groups-stack';
+        const chosenByGroup = {};
+
+        const refreshGroupLabel = () => {
+          selectedSizeText.textContent = data.sizeGroups
+            .map(g => `${g.label} ${chosenByGroup[g.label]}`)
+            .join(' / ');
+        };
+
+        data.sizeGroups.forEach(group => {
+          chosenByGroup[group.label] = group.options[0];
+
+          const row = document.createElement('div');
+          row.className = 'size-subrow';
+
+          const subLbl = document.createElement('span');
+          subLbl.className = 'size-sublabel';
+          subLbl.textContent = group.label;
+
+          const btnsWrap = document.createElement('div');
+          btnsWrap.className = 'size-options';
+
+          group.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `size-btn${idx === 0 ? ' active' : ''}`;
+            btn.textContent = opt;
+            btn.addEventListener('click', () => {
+              btnsWrap.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              chosenByGroup[group.label] = opt;
+              refreshGroupLabel();
+            });
+            btnsWrap.appendChild(btn);
+          });
+
+          row.appendChild(subLbl);
+          row.appendChild(btnsWrap);
+          modalSizeOptions.appendChild(row);
+        });
+
+        refreshGroupLabel();
+      } else {
+        modalSizeOptions.className = 'size-options';
+        selectedSizeText.textContent = data.sizes[0];
+        data.sizes.forEach((size, index) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `size-btn${index === 0 ? ' active' : ''}`;
+          btn.textContent = size;
+          btn.addEventListener('click', () => {
+            modalSizeOptions.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedSizeText.textContent = size;
+          });
+          modalSizeOptions.appendChild(btn);
+        });
+      }
+
       modalColorOptions.innerHTML = '';
       selectedColorText.textContent = data.colors[0].name;
       data.colors.forEach((color, index) => {
@@ -438,6 +1557,10 @@
           btn.classList.add('active');
           selectedColorText.textContent = color.name;
           modalProductImg.src = color.img;
+          if (modalPhotoList.length > 0) {
+            const foundIdx = modalPhotoList.indexOf(color.img);
+            modalPhotoIndex = foundIdx >= 0 ? foundIdx : 0;
+          }
         });
         modalColorOptions.appendChild(btn);
       });
@@ -445,9 +1568,17 @@
       productModal.classList.add('active');
     }
 
-    openProductBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
+    quickViewBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         openModalWithProduct(btn.dataset.product);
+      });
+    });
+
+    buyNowBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        addDefaultProductToCartAndOpen(btn.dataset.product);
       });
     });
 
@@ -462,15 +1593,98 @@
     });
 
     qtyPlus.addEventListener('click', () => {
-      quantity++;
-      qtyValue.textContent = quantity;
+      modalQuantity++;
+      qtyValue.textContent = modalQuantity;
     });
 
     qtyMinus.addEventListener('click', () => {
-      if (quantity > 1) {
-        quantity--;
-        qtyValue.textContent = quantity;
+      if (modalQuantity > 1) {
+        modalQuantity--;
+        qtyValue.textContent = modalQuantity;
       }
+    });
+
+    modalConfirmBuyBtn.addEventListener('click', () => {
+      const data = productsData[currentProductKey];
+      const activeColorObj = data.colors.find(c => c.name === selectedColorText.textContent) || data.colors[0];
+
+      cartState = {
+        active: true,
+        title: data.title,
+        size: selectedSizeText.textContent,
+        color: activeColorObj.name,
+        img: modalProductImg.src || activeColorObj.img,
+        unitPrice: data.unitPrice,
+        qty: modalQuantity,
+        shippingCost: null
+      };
+
+      document.getElementById('cepInput').value = '';
+      document.getElementById('shippingFeedback').textContent = '';
+      openCartPage();
+    });
+
+    // Controles dentro da página do Carrinho
+    document.getElementById('cartQtyPlus').addEventListener('click', () => {
+      cartState.qty++;
+      updateCartSummary();
+    });
+
+    document.getElementById('cartQtyMinus').addEventListener('click', () => {
+      if (cartState.qty > 1) {
+        cartState.qty--;
+        updateCartSummary();
+      }
+    });
+
+    document.getElementById('cartRemoveBtn').addEventListener('click', () => {
+      cartState.active = false;
+      cartItemsWrapper.style.display = 'none';
+      cartCheckoutGrid.style.display = 'none';
+      cartEmptyState.style.display = 'block';
+    });
+
+    document.getElementById('calcCepBtn').addEventListener('click', () => {
+      const cepRaw = document.getElementById('cepInput').value.replace(/\D/g, '');
+      const feedbackEl = document.getElementById('shippingFeedback');
+      if (cepRaw.length < 8) {
+        feedbackEl.style.color = '#b91c1c';
+        feedbackEl.textContent = 'Digite um CEP válido com 8 números.';
+        return;
+      }
+      const subtotal = cartState.unitPrice * cartState.qty;
+      cartState.shippingCost = subtotal >= 199.90 ? 0 : 19.90;
+      feedbackEl.style.color = '#15803d';
+      feedbackEl.textContent = cartState.shippingCost === 0
+        ? 'Frete grátis aplicado para compras acima de R$ 199,90!'
+        : 'Entrega padrão (até 5 dias úteis): R$ 19,90.';
+      updateCartSummary();
+    });
+
+    document.getElementById('startPurchaseBtn').addEventListener('click', () => {
+      const totalText = document.getElementById('summaryTotal').textContent;
+      alert(`Resumo selecionado:\n${cartState.qty}x ${cartState.title} (${cartState.size}, ${cartState.color})\nTotal: ${totalText}`);
+    });
+
+    document.getElementById('seeMoreProductsBtn').addEventListener('click', openStorefrontPage);
+    document.getElementById('emptyBackBtn').addEventListener('click', openStorefrontPage);
+    document.getElementById('breadcrumbHome').addEventListener('click', (e) => {
+      e.preventDefault();
+      openStorefrontPage();
+    });
+
+    document.querySelectorAll('.back-to-store, .back-to-store-link').forEach(el => {
+      el.addEventListener('click', () => {
+        if (!storefrontView || storefrontView.style.display === 'none') {
+          openStorefrontPage();
+        }
+      });
+    });
+
+    // Banner de Cookies
+    const cookieBanner = document.getElementById('cookieBanner');
+    document.getElementById('acceptCookiesBtn').addEventListener('click', () => {
+      cookieBanner.style.display = 'none';
     });
   </script>
 
