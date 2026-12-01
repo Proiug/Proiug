@@ -1,0 +1,654 @@
+:root {
+  --preto: #090909;       /* 35% */
+  --branco: #FFFFFF;      /* 25% */
+  --cinza-claro: #D9D9D9; /* 15% */
+  --grafite: #414141;     /* 15% */
+  --prata: #BFC3C7;       /* 10% */
+  --green: #25d366;
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  color: var(--preto);
+  background-color: var(--branco);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, .logo {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Top Bar */
+.top-bar {
+  background-color: var(--preto);
+  color: var(--branco);
+  text-align: center;
+  padding: 8px 15px;
+  font-size: 0.85rem;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  background: var(--branco);
+  border-bottom: 1px solid var(--cinza-claro);
+  z-index: 1000;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--preto);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--grafite);
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 26px;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: var(--grafite);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.nav-list a:hover {
+  color: var(--preto);
+}
+
+.btn-store {
+  background-color: var(--preto);
+  color: var(--branco);
+  padding: 10px 20px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.btn-store:hover {
+  background-color: var(--grafite);
+}
+
+/* Barra de Categorias */
+.category-bar {
+  background-color: var(--branco);
+  border-bottom: 1px solid var(--cinza-claro);
+  padding: 12px 0;
+}
+
+.cat-nav-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 28px;
+}
+
+.cat-nav-list a {
+  text-decoration: none;
+  color: var(--grafite);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: var(--transition);
+}
+
+.cat-nav-list a:hover {
+  color: var(--preto);
+}
+
+/* Hero */
+.hero {
+  background-color: var(--cinza-claro);
+  padding: 60px 0;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.badge-promo {
+  display: inline-block;
+  background-color: var(--preto);
+  color: var(--branco);
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 5px 12px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+.hero-text h1 {
+  font-size: 2.7rem;
+  font-weight: 800;
+  color: var(--preto);
+  line-height: 1.15;
+  margin-bottom: 15px;
+}
+
+.hero-text p {
+  color: var(--grafite);
+  font-size: 1.05rem;
+  margin-bottom: 25px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background-color: var(--preto);
+  color: var(--branco);
+  padding: 14px 26px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.btn-primary:hover {
+  background-color: var(--grafite);
+}
+
+.btn-whatsapp {
+  background-color: var(--green);
+  color: var(--branco);
+  padding: 14px 26px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-image img {
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  max-height: 400px;
+}
+
+/* Títulos */
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title span {
+  color: var(--grafite);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-title h2 {
+  font-size: 2rem;
+  color: var(--preto);
+  margin-top: 5px;
+}
+
+/* Produtos */
+.products {
+  padding: 70px 0;
+  background-color: var(--branco);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.product-card {
+  background: var(--branco);
+  border: 1px solid var(--prata);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  transition: var(--transition);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.discount-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: var(--preto);
+  color: var(--branco);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.product-card > img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+/* Carrossel Automático do Card */
+.product-slider {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.product-slider .slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+}
+
+.product-slider .slide.active {
+  opacity: 1;
+}
+
+.product-info {
+  padding: 20px;
+}
+
+.product-info h3 {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+.price-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: var(--grafite);
+  font-size: 0.9rem;
+}
+
+.new-price {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--preto);
+}
+
+.installments {
+  font-size: 0.8rem;
+  color: var(--grafite);
+  margin-bottom: 15px;
+}
+
+.btn-buy {
+  display: block;
+  text-align: center;
+  background-color: var(--preto);
+  color: var(--branco);
+  padding: 10px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.btn-buy:hover {
+  background-color: var(--grafite);
+}
+
+/* Quem Somos */
+.about-section {
+  background-color: var(--preto);
+  color: var(--branco);
+  padding: 80px 0;
+}
+
+.about-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.about-image img {
+  width: 100%;
+  border-radius: 10px;
+  border: 2px solid var(--grafite);
+  object-fit: cover;
+  height: 430px;
+}
+
+.about-content h2 {
+  font-size: 2.3rem;
+  margin-bottom: 20px;
+  color: var(--branco);
+}
+
+.about-content p {
+  color: var(--cinza-claro);
+  margin-bottom: 18px;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.btn-about {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 15px;
+  padding: 14px 24px;
+  border: 1px solid var(--prata);
+  border-radius: 50px;
+  color: var(--branco);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-about:hover {
+  background-color: var(--branco);
+  color: var(--preto);
+}
+
+/* Localização / Mini Mapa */
+.location-section {
+  padding: 70px 0;
+  background-color: var(--branco);
+}
+
+.map-card {
+  max-width: 650px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.map-card h3 {
+  font-size: 1.3rem;
+  color: var(--preto);
+  margin-bottom: 8px;
+}
+
+.address-text {
+  color: var(--grafite);
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.map-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--prata);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+}
+
+.btn-maps {
+  display: inline-block;
+  background-color: var(--preto);
+  color: var(--branco);
+  padding: 12px 32px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-maps:hover {
+  background-color: var(--grafite);
+}
+
+/* Footer */
+.footer {
+  background-color: var(--preto);
+  color: var(--prata);
+  padding: 50px 0 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--grafite);
+}
+
+.footer-logo {
+  color: var(--branco);
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.footer h4 {
+  color: var(--branco);
+  margin-bottom: 12px;
+}
+
+.footer ul {
+  list-style: none;
+}
+
+.footer ul li {
+  margin-bottom: 8px;
+}
+
+.footer a {
+  color: var(--prata);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: var(--branco);
+}
+
+/* Bandeiras Estilo Cartão (Centralizadas) */
+.payment-bar {
+  padding: 25px 0;
+  border-bottom: 1px solid var(--grafite);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.payment-flags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pay-card {
+  width: 54px;
+  height: 34px;
+  background-color: #ffffff;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.mc-circles {
+  display: flex;
+  align-items: center;
+}
+.mc-red {
+  width: 16px;
+  height: 16px;
+  background-color: #EB001B;
+  border-radius: 50%;
+}
+.mc-orange {
+  width: 16px;
+  height: 16px;
+  background-color: #F79E1B;
+  border-radius: 50%;
+  margin-left: -6px;
+  opacity: 0.9;
+}
+
+.pay-visa {
+  color: #1A1F71;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 0.85rem;
+  letter-spacing: -0.5px;
+}
+
+.pay-elo {
+  color: #000000;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: -0.5px;
+}
+
+.pay-amex {
+  background-color: #006FCF;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.65rem;
+  letter-spacing: 0.5px;
+}
+
+.pay-diners {
+  color: #0079BE;
+  font-size: 1.1rem;
+}
+
+.pay-boleto {
+  flex-direction: column;
+  color: #333333;
+  line-height: 1;
+}
+.pay-boleto i {
+  font-size: 0.95rem;
+}
+.pay-boleto span {
+  font-size: 0.55rem;
+  font-weight: 700;
+}
+
+.pay-pix {
+  color: #32BCAD;
+  font-size: 0.78rem;
+  font-weight: 700;
+  gap: 3px;
+}
+
+.ssl-seal {
+  font-size: 0.85rem;
+  color: var(--cinza-claro);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ssl-seal i {
+  color: #25d366;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  font-size: 0.85rem;
+}
+
+/* Botão Flutuante WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 60px;
+  height: 60px;
+  background-color: #25d366;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
+  z-index: 9999;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  background-color: #1eb858;
+}
+
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+  }
+  .hero-container,
+  .about-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-buttons {
+    justify-content: center;
+  }
+  .payment-bar {
+    justify-content: center;
+    text-align: center;
+  }
+}
