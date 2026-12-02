@@ -28,7 +28,7 @@
         </ul>
       </nav>
 
-      <a href="https://chat.inbarberapp.com/?id=395b5fd4-a442-425c-b262-220ab676a8e1" target="_blank" class="btn-primary">
+      <a href="#agendamento" class="btn-primary">
         Agendar Horário
       </a>
     </div>
@@ -42,7 +42,7 @@
       <h1>MAIS QUE UM CORTE.<br>UMA EXPERIÊNCIA.</h1>
       <p>Do degradê na régua ao freestyle exclusivo e barba terapia com toalha quente. Seu visual em boas mãos.</p>
       <div class="hero-buttons">
-        <a href="https://chat.inbarberapp.com/?id=395b5fd4-a442-425c-b262-220ab676a8e1" target="_blank" class="btn-primary btn-lg">
+        <a href="#agendamento" class="btn-primary btn-lg">
           <i class="fa-regular fa-calendar-check"></i> Agendar Agora
         </a>
         <a href="#galeria" class="btn-outline btn-lg">Ver Trabalhos</a>
@@ -61,7 +61,7 @@
 
       <div class="gallery-grid">
         <div class="gallery-card">
-          <img src="corte1.jpg" alt="Corte com coque e freestyle na lateral">
+          <img src="img-cortes/Freestyle & Coque.jpg" alt="Corte com coque e freestyle na lateral">
           <div class="gallery-info">
             <h3>Freestyle & Coque</h3>
             <p>Degradê limpo com desenho exclusivo na navalha</p>
@@ -69,7 +69,7 @@
         </div>
 
         <div class="gallery-card">
-          <img src="corte2.jpg" alt="Corte infantil com desenho de batimento cardíaco e coração">
+          <img src="img-cortes/Freestyle Criativo.jpg" alt="Corte infantil com desenho de batimento cardíaco e coração">
           <div class="gallery-info">
             <h3>Freestyle Criativo</h3>
             <p>Acabamento detalhado e conforto para todas as idades</p>
@@ -77,7 +77,7 @@
         </div>
 
         <div class="gallery-card">
-          <img src="corte3.jpg" alt="Corte clássico com risca lateral e degradê">
+          <img src="img-cortes/Clássico na Régua.jpg" alt="Corte clássico com risca lateral e degradê">
           <div class="gallery-info">
             <h3>Clássico na Régua</h3>
             <p>Risca lateral marcada e transição suave no fade</p>
@@ -163,8 +163,92 @@
     </div>
   </section>
 
-  <!-- Experiência / Diferenciais -->
-  <section id="experiencia" class="experience">
+  <!-- Agendamento online (salva no Supabase) -->
+  <section id="agendamento" class="booking">
+    <div class="container">
+      <div class="section-header">
+        <span>Agendamento Online</span>
+        <h2>RESERVE SEU HORÁRIO</h2>
+        <p>Escolha o serviço, o dia e o horário. Sem fila e sem complicação.</p>
+      </div>
+
+      <form id="form-agendamento" class="booking-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" type="text" maxlength="100" placeholder="Seu nome" required>
+          </div>
+          <div class="field">
+            <label for="telefone">WhatsApp</label>
+            <input id="telefone" type="tel" maxlength="20" placeholder="(11) 90000-0000" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="servico">Serviço</label>
+          <select id="servico" required>
+            <option value="">Escolha o serviço</option>
+            <option value="Corte">Corte - R$ 40,00</option>
+            <option value="Corte + Sobrancelha">Corte + Sobrancelha - R$ 45,00</option>
+            <option value="Corte + Barba Terapia">Corte + Barba Terapia - R$ 65,00</option>
+            <option value="Barba Terapia">Barba Terapia - R$ 25,00</option>
+            <option value="Limpeza de Pele">Limpeza de Pele - R$ 20,00</option>
+            <option value="Corte e Penteado">Corte e Penteado - R$ 65,00</option>
+            <option value="Corte + Barba + Penteado">Corte + Barba + Penteado - R$ 85,00</option>
+            <option value="Alisante">Alisante - R$ 25,00</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="data">Data</label>
+            <input id="data" type="date" required>
+          </div>
+          <div class="field">
+            <label for="horario">Horário</label>
+            <select id="horario" required disabled>
+              <option value="">Escolha a data primeiro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="observacao">Observação (opcional)</label>
+          <textarea id="observacao" rows="3" maxlength="300" placeholder="Ex: quero o mesmo corte da foto"></textarea>
+        </div>
+
+        <button type="submit" id="btn-agendar" class="btn-primary btn-lg">
+          <i class="fa-regular fa-calendar-check"></i> Confirmar Agendamento
+        </button>
+        <p id="form-msg" class="form-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- A Barbearia: vídeo + história -->
+  <section id="experiencia" class="about">
+    <div class="container about-grid">
+      <div class="about-video">
+        <video controls playsinline preload="metadata">
+          <source src="video-apresentacao/Video%20de%20Apresentacao.mp4" type="video/mp4">
+          Seu navegador não suporta vídeo.
+        </video>
+      </div>
+
+      <div class="about-text">
+        <span class="about-tag">Nossa História</span>
+        <h2>COMO NASCEU A SK BARBEARIA</h2>
+        <p>A Barbearia SK nasceu de um sonho e de muito trabalho, em um pequeno espaço na Avenida Nordestina. Desde o primeiro dia, nosso foco sempre foi oferecer mais do que um corte de cabelo ou barba: queríamos entregar um atendimento de verdade, com respeito e atenção a cada detalhe.</p>
+        <p>Com a confiança dos nossos clientes e a dedicação diária, fomos crescendo aos poucos. Hoje, temos o orgulho de receber você em um espaço muito maior, totalmente pensado e decorado para garantir o máximo de conforto e comodidade. Aqui na SK, cada detalhe foi planejado para que você se sinta em casa enquanto cuida do seu visual.</p>
+        <a href="#agendamento" class="btn-primary">
+          <i class="fa-regular fa-calendar-check"></i> Agendar Horário
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciais -->
+  <section id="diferenciais" class="experience">
     <div class="container experience-grid">
       <div class="exp-card">
         <i class="fa-solid fa-crown"></i>
@@ -189,14 +273,19 @@
     <div class="container">
       <h2>GARANTA SEU HORÁRIO NA SK BARBEARIA</h2>
       <p>Clique no botão abaixo e escolha o melhor dia e profissional.</p>
-      <a href="https://chat.inbarberapp.com/?id=395b5fd4-a442-425c-b262-220ab676a8e1" target="_blank" class="btn-primary btn-lg">
-        <i class="fa-brands fa-whatsapp"></i> Agendar Online
+      <a href="#agendamento" class="btn-primary btn-lg">
+        <i class="fa-regular fa-calendar-check"></i> Agendar Online
       </a>
       <div class="footer-bottom">
         <p>&copy; 2026 SK Barbearia. Todos os direitos reservados.</p>
       </div>
     </div>
   </footer>
+
+  <!-- Supabase (banco de dados) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="supabase.js"></script>
+  <script src="agendamento.js"></script>
 
 </body>
 </html>

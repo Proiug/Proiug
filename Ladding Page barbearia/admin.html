@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Agenda | SK Barbearia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { min-height: 100vh; }
+    .hidden { display: none !important; }
+
+    /* Login */
+    .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+    .login-card {
+      width: 100%; max-width: 400px; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 10px; padding: 32px 28px;
+      display: grid; gap: 18px;
+    }
+    .login-card h1 { font-size: 1.6rem; text-align: center; }
+    .login-card h1 i { color: var(--gold); margin-right: 8px; }
+    .login-card p.sub { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-top: -8px; }
+    .login-card .btn-primary { justify-content: center; border: none; cursor: pointer; font-family: 'Inter', sans-serif; }
+    .login-card .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+    /* Painel */
+    .topbar { border-bottom: 1px solid var(--border); background: var(--bg-sec); }
+    .topbar .container { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+    .topbar .logo { font-size: 1.3rem; }
+    .btn-sair {
+      background: none; border: 1px solid var(--border); color: var(--text-muted);
+      padding: 8px 14px; border-radius: 4px; cursor: pointer; font-family: 'Inter', sans-serif;
+      font-size: 0.85rem; transition: var(--transition);
+    }
+    .btn-sair:hover { border-color: var(--gold); color: var(--gold); }
+
+    main.container { max-width: 760px; padding-top: 30px; padding-bottom: 60px; }
+
+    .day-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .day-nav button, .day-nav input {
+      background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
+      border-radius: 4px; padding: 10px 14px; font-family: 'Inter', sans-serif; font-size: 0.95rem;
+      cursor: pointer; color-scheme: dark; transition: var(--transition);
+    }
+    .day-nav button:hover { border-color: var(--gold); color: var(--gold); }
+    .day-nav input { cursor: text; flex: 1; min-width: 150px; }
+    .day-title { font-family: 'Oswald', sans-serif; font-size: 1.7rem; margin: 18px 0 2px; text-transform: capitalize; }
+    .day-count { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
+
+    .lista { display: grid; gap: 12px; }
+    .item {
+      display: grid; grid-template-columns: 74px 1fr auto; gap: 16px; align-items: center;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px;
+    }
+    .hora { font-family: 'Oswald', sans-serif; font-size: 1.5rem; color: var(--gold); }
+    .info strong { display: block; font-size: 1.05rem; }
+    .info .servico { color: var(--text-main); font-size: 0.92rem; }
+    .info .tel { color: var(--text-muted); font-size: 0.88rem; }
+    .info .obs { color: var(--text-muted); font-size: 0.88rem; font-style: italic; margin-top: 4px; }
+    .acoes { display: flex; gap: 8px; }
+    .acoes a, .acoes button {
+      width: 40px; height: 40px; display: grid; place-items: center; border-radius: 4px;
+      border: 1px solid var(--border); background: var(--bg-main); color: var(--text-main);
+      cursor: pointer; text-decoration: none; font-size: 1rem; transition: var(--transition);
+    }
+    .acoes a:hover { border-color: #25d366; color: #25d366; }
+    .acoes button:hover { border-color: #eb5757; color: #eb5757; }
+
+    .vazio {
+      text-align: center; color: var(--text-muted); padding: 50px 20px;
+      border: 1px dashed var(--border); border-radius: 8px;
+    }
+    .msg { text-align: center; font-size: 0.92rem; min-height: 1.3em; }
+    .msg.erro { color: #eb5757; }
+
+    @media (max-width: 560px) {
+      .item { grid-template-columns: 60px 1fr; }
+      .acoes { grid-column: 1 / -1; justify-content: flex-end; }
+      .day-title { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login -->
+  <div id="tela-login" class="login-wrap">
+    <form id="form-login" class="login-card" novalidate>
+      <h1><i class="fa-solid fa-scissors"></i>Agenda SK</h1>
+      <p class="sub">Acesso restrito</p>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" id="btn-entrar" class="btn-primary btn-lg">Entrar</button>
+      <p id="login-msg" class="msg" role="status"></p>
+    </form>
+  </div>
+
+  <!-- Painel (só aparece depois do login) -->
+  <div id="tela-painel" class="hidden">
+    <div class="topbar">
+      <div class="container">
+        <span class="logo"><i class="fa-solid fa-scissors"></i> SK <span>AGENDA</span></span>
+        <button id="btn-sair" class="btn-sair"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+      </div>
+    </div>
+
+    <main class="container">
+      <div class="day-nav">
+        <button id="dia-anterior" aria-label="Dia anterior"><i class="fa-solid fa-chevron-left"></i></button>
+        <button id="dia-hoje">Hoje</button>
+        <button id="dia-proximo" aria-label="Próximo dia"><i class="fa-solid fa-chevron-right"></i></button>
+        <input id="dia-data" type="date" aria-label="Escolher data">
+      </div>
+
+      <h2 id="dia-titulo" class="day-title"></h2>
+      <p id="dia-contagem" class="day-count"></p>
+      <p id="painel-msg" class="msg" role="status"></p>
+      <div id="lista" class="lista"></div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="supabase.js"></script>
+  <script>
+    // Nenhuma senha ou e-mail fica neste arquivo.
+    // O login é feito pelo Supabase Auth e o acesso aos dados é protegido pelas regras (RLS) do banco.
+
+    const telaLogin = document.getElementById('tela-login');
+    const telaPainel = document.getElementById('tela-painel');
+    const formLogin = document.getElementById('form-login');
+    const btnEntrar = document.getElementById('btn-entrar');
+    const loginMsg = document.getElementById('login-msg');
+    const painelMsg = document.getElementById('painel-msg');
+    const lista = document.getElementById('lista');
+    const diaData = document.getElementById('dia-data');
+    const diaTitulo = document.getElementById('dia-titulo');
+    const diaContagem = document.getElementById('dia-contagem');
+
+    let atualizador = null;
+
+    function hojeISO() {
+      return new Date().toLocaleDateString('en-CA');
+    }
+
+    function somarDias(iso, n) {
+      const [a, m, d] = iso.split('-').map(Number);
+      return new Date(a, m - 1, d + n).toLocaleDateString('en-CA');
+    }
+
+    function tituloDoDia(iso) {
+      const [a, m, d] = iso.split('-').map(Number);
+      return new Date(a, m - 1, d).toLocaleDateString('pt-BR', {
+        weekday: 'long', day: 'numeric', month: 'long'
+      });
+    }
+
+    function linkWhatsApp(telefone) {
+      let n = telefone.replace(/\D/g, '');
+      if (n.length <= 11) n = '55' + n;
+      return 'https://wa.me/' + n;
+    }
+
+    function mostrarTela(logado) {
+      telaLogin.classList.toggle('hidden', logado);
+      telaPainel.classList.toggle('hidden', !logado);
+      clearInterval(atualizador);
+      if (logado) {
+        if (!diaData.value) diaData.value = hojeISO();
+        carregarAgenda();
+        atualizador = setInterval(carregarAgenda, 60000); // atualiza sozinho a cada 1 min
+      }
+    }
+
+    function criarItem(ag) {
+      const item = document.createElement('div');
+      item.className = 'item';
+
+      const hora = document.createElement('div');
+      hora.className = 'hora';
+      hora.textContent = String(ag.horario).slice(0, 5);
+
+      const info = document.createElement('div');
+      info.className = 'info';
+      const nome = document.createElement('strong');
+      nome.textContent = ag.nome;
+      const servico = document.createElement('div');
+      servico.className = 'servico';
+      servico.textContent = ag.servico;
+      const tel = document.createElement('div');
+      tel.className = 'tel';
+      tel.textContent = ag.telefone;
+      info.append(nome, servico, tel);
+      if (ag.observacao) {
+        const obs = document.createElement('div');
+        obs.className = 'obs';
+        obs.textContent = '“' + ag.observacao + '”';
+        info.append(obs);
+      }
+
+      const acoes = document.createElement('div');
+      acoes.className = 'acoes';
+      const wpp = document.createElement('a');
+      wpp.href = linkWhatsApp(ag.telefone);
+      wpp.target = '_blank';
+      wpp.rel = 'noopener';
+      wpp.title = 'Chamar no WhatsApp';
+      wpp.innerHTML = '<i class="fa-brands fa-whatsapp"></i>';
+      const cancelar = document.createElement('button');
+      cancelar.title = 'Cancelar agendamento';
+      cancelar.innerHTML = '<i class="fa-regular fa-trash-can"></i>';
+      cancelar.addEventListener('click', () => cancelarAgendamento(ag));
+      acoes.append(wpp, cancelar);
+
+      item.append(hora, info, acoes);
+      return item;
+    }
+
+    async function carregarAgenda() {
+      const data = diaData.value;
+      if (!data) return;
+      diaTitulo.textContent = tituloDoDia(data);
+
+      const { data: itens, error } = await supabaseClient
+        .from('agendamentos')
+        .select('*')
+        .eq('data', data)
+        .order('horario');
+
+      if (data !== diaData.value) return; // o dia mudou enquanto carregava
+
+      if (error) {
+        console.error(error);
+        painelMsg.textContent = 'Não foi possível carregar a agenda. Tente novamente.';
+        painelMsg.className = 'msg erro';
+        return;
+      }
+
+      painelMsg.textContent = '';
+      lista.innerHTML = '';
+      diaContagem.textContent = itens.length === 1 ? '1 agendamento' : itens.length + ' agendamentos';
+
+      if (!itens.length) {
+        const vazio = document.createElement('div');
+        vazio.className = 'vazio';
+        vazio.textContent = 'Nenhum agendamento neste dia.';
+        lista.append(vazio);
+        return;
+      }
+      itens.forEach(ag => lista.append(criarItem(ag)));
+    }
+
+    async function cancelarAgendamento(ag) {
+      const hora = String(ag.horario).slice(0, 5);
+      if (!confirm(`Cancelar o horário das ${hora} de ${ag.nome}?`)) return;
+      const { error } = await supabaseClient.from('agendamentos').delete().eq('id', ag.id);
+      if (error) {
+        console.error(error);
+        painelMsg.textContent = 'Não foi possível cancelar. Tente novamente.';
+        painelMsg.className = 'msg erro';
+        return;
+      }
+      carregarAgenda();
+    }
+
+    // Navegação entre dias
+    function irParaDia(iso) {
+      diaData.value = iso;
+      carregarAgenda();
+    }
+    document.getElementById('dia-anterior').addEventListener('click', () => irParaDia(somarDias(diaData.value || hojeISO(), -1)));
+    document.getElementById('dia-proximo').addEventListener('click', () => irParaDia(somarDias(diaData.value || hojeISO(), 1)));
+    document.getElementById('dia-hoje').addEventListener('click', () => irParaDia(hojeISO()));
+    diaData.addEventListener('change', carregarAgenda);
+
+    // Login
+    formLogin.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = formLogin.email.value.trim();
+      const senha = formLogin.senha.value;
+      if (!email || !senha) {
+        loginMsg.textContent = 'Digite e-mail e senha.';
+        loginMsg.className = 'msg erro';
+        return;
+      }
+      btnEntrar.disabled = true;
+      loginMsg.textContent = 'Entrando...';
+      loginMsg.className = 'msg';
+
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password: senha });
+      btnEntrar.disabled = false;
+      formLogin.senha.value = '';
+
+      if (error) {
+        loginMsg.textContent = 'E-mail ou senha incorretos.';
+        loginMsg.className = 'msg erro';
+        return;
+      }
+      loginMsg.textContent = '';
+      // a tela do painel é aberta pelo onAuthStateChange abaixo
+    });
+
+    document.getElementById('btn-sair').addEventListener('click', async () => {
+      await supabaseClient.auth.signOut();
+    });
+
+    // Mantém a tela certa conforme o estado do login (inclui sessão já aberta ao recarregar)
+    supabaseClient.auth.onAuthStateChange((evento, sessao) => {
+      if (evento === 'INITIAL_SESSION' || evento === 'SIGNED_IN' || evento === 'SIGNED_OUT') {
+        mostrarTela(!!sessao);
+      }
+    });
+  </script>
+</body>
+</html>
