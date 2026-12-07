@@ -1,0 +1,254 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px 12px;
+    background: #f1f1f1;
+    color: #111;
+    font: 15px/1.5 system-ui, sans-serif;
+}
+
+main {
+    max-width: 700px;
+    margin: auto;
+}
+
+section {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+video {
+    width: 100%;
+    max-height: 80vh;
+    background: #000;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+.produto {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.produto img {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+label {
+    display: block;
+    margin-bottom: 14px;
+    color: #475569;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 4px;
+    border: 1px solid #dbe1e8;
+    border-radius: 8px;
+    font: inherit;
+    background: #fff;
+}
+
+#pais {
+    width: auto;
+    display: block;
+    margin-left: auto;
+    padding: 6px 10px;
+}
+
+.formas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+}
+
+button {
+    font: inherit;
+    font-weight: 700;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #dbe1e8;
+    background: #fff;
+    cursor: pointer;
+}
+
+button.ativo, button.principal {
+    background: #0a5a48;
+    color: #fff;
+    border-color: #0a5a48;
+}
+
+button.principal {
+    width: 100%;
+    font-size: 17px;
+    margin-top: 8px;
+}
+
+.linha {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+.total {
+    font-weight: 800;
+    border-top: 1px solid #ddd;
+    margin-top: 8px;
+    padding-top: 10px;
+}
+
+#pix {
+    text-align: center;
+}
+
+#tempo {
+    font-size: 26px;
+    font-weight: 800;
+    color: #e11d48;
+}
+
+.qr {
+    width: 260px;
+    height: 260px;
+    margin: 14px auto;
+    border: 2px dashed #ccc;
+    display: grid;
+    place-items: center;
+}
+
+.qr img {
+    width: 100%;
+}
+
+ol {
+    text-align: left;
+}
+
+
+  /* Navegação de volta */
+.voltar-inicio {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #0a5a48;
+    font-weight: 700;
+    text-decoration: none;
+}
+.aviso-demo {
+    color: #475569;
+    background: #fff5d6;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* Formas de pagamento */
+.forma-pagamento {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 90px;
+    font-size: 13px;
+}
+
+.icone-pagamento {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 38px;
+    background: #fff;
+    border-radius: 6px;
+    font-size: 25px;
+}
+
+.picpay {
+    color: #21c25e;
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+.google-pay {
+    font: 900 30px Arial, sans-serif;
+    background: conic-gradient(#4285f4 0 25%, #34a853 25% 48%, #fbbc05 48% 68%, #ea4335 68% 85%, #4285f4 85%);
+    background-clip: text;
+    color: transparent;
+}
+
+/* Bandeiras de cartão */
+.rodape-pagamento {
+    text-align: center;
+    color: #475569;
+    padding: 16px 8px 24px;
+}
+
+.bandeiras {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.bandeiras > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    height: 46px;
+    background: #fff;
+    border: 1px solid #dbe1e8;
+    border-radius: 6px;
+    font-weight: 800;
+}
+
+.bandeiras .visa {
+    color: #1434cb;
+    font-size: 23px;
+    font-style: italic;
+}
+
+.bandeiras .mastercard {
+    color: #222;
+    font-size: 9px;
+}
+
+.mastercard i {
+    width: 38px;
+    height: 22px;
+    background: radial-gradient(circle at 30% 50%, #eb001b 0 11px, transparent 12px), radial-gradient(circle at 70% 50%, #f79e1b 0 11px, transparent 12px);
+}
+
+.bandeiras .elo {
+    color: white;
+    background: #171717;
+    font-size: 26px;
+}
+
+.bandeiras .amex {
+    color: white;
+    background: #2475ba;
+    font-size: 10px;
+    line-height: 1.15;
+}
+
+.bandeiras .hipercard {
+    color: #b31324;
+    font-style: italic;
+    font-size: 14px;
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cria com IA | Pagamento</title>
+  <link rel="stylesheet" href="compra.css">
+</head>
+<body>
+<main>
+  <a class="voltar-inicio" href="index.html">← Voltar ao início</a>
+  <p class="aviso-demo">Página demonstrativa: pagamento ainda não integrado. Não informe dados reais.</p>
+  <video id="video" controls muted autoplay playsinline hidden></video>
+
+  <div id="formulario">
+    <section>
+      <select id="pais" aria-label="Alterar país"></select>
+      <div class="produto">
+        <img src="imagens/produto.webp" alt="" onerror="this.hidden=true">
+        <h2>CRIA COM IA — DO ZERO</h2>
+      </div>
+      <form id="form" autocomplete="off">
+        <label>Nome completo<input required placeholder="Preencha seu nome"></label>
+        <label>Email<input id="email" type="email" required placeholder="Preencha seu email"></label>
+        <label>Confirme seu email<input id="email2" type="email" required placeholder="Confirme seu email"></label>
+        <label>Celular <span id="ddi"></span><input type="tel" required placeholder="Preencha seu celular"></label>
+        <label id="doc">CPF/CNPJ<input placeholder="Preencha para emitir sua nota fiscal"></label>
+        <h3>Forma de pagamento</h3>
+        <div class="formas" id="formas"></div>
+        <h3>Resumo do pedido</h3>
+        <div id="resumo"></div>
+        <button class="principal" id="pagar" type="submit"></button>
+      </form>
+    </section>
+  </div>
+
+  <section id="pix" hidden>
+    <h2>Pague com PIX</h2>
+    <p>Este código expirará em:</p>
+    <div id="tempo">15:00</div>
+    <div class="qr"><span id="semqr">QR Code ainda não configurado</span><img id="qr" alt="QR Code PIX" hidden></div>
+    <button id="copiar">Copiar código PIX</button>
+    <p id="aviso" role="status"></p>
+    <ol>
+      <li>Abra o app do seu banco e acesse a área Pix.</li>
+      <li>Escaneie o QR Code ou cole o código.</li>
+      <li>Confira os dados e confirme o pagamento.</li>
+    </ol>
+    <button id="voltar">Voltar</button>
+  </section>
+  <footer class="rodape-pagamento">
+    <p>Bandeiras de cartão — referência visual</p>
+    <div class="bandeiras">
+      <span class="visa">VISA</span>
+      <span class="mastercard"><i aria-hidden="true"></i>mastercard</span>
+      <span class="elo">elo</span>
+      <span class="amex">AMERICAN<br>EXPRESS</span>
+      <span class="hipercard">Hipercard</span>
+    </div>
+    <small>Disponibilidade sujeita à integração com o checkout oficial.</small>
+  </footer>
+</main>
+
+<script src="compra.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="theme-color" content="#121212">
+        <title>Cria com IA | Da sua imaginação à tela</title>
+        <meta name="description" content="Aprenda a criar animações 2D e conteúdo com inteligência artificial, do zero.">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <main>
+            <header class="banner">
+                <span class="spark s1">✦</span>
+                <span class="spark s2">✧</span>
+                <strong>CRIA COM IA</strong>
+                <small>IMAGINE • CRIE • ANIME</small>
+                <button class="share" aria-label="Compartilhar página" id="share">↗</button>
+            </header>
+            <div class="avatar">
+    <img
+        src="imagens/foto-perfil.png"
+        alt="Foto de perfil Cria com IA"
+    >
+</div>
+            <section class="content">
+                <h1>CRIA COM IA — DO ZERO 🎬</h1>
+                <p>Aprenda a criar animações 2D, personagens e vídeos com inteligência artificial. Do básico à prática, com aulas gravadas e materiais em PDF.</p>
+                <nav class="social" aria-label="Redes sociais">
+                    <a href="#" data-config="instagram">Instagram</a>
+                    <a href="#" data-config="tiktok">TikTok</a>
+                </nav>
+                <div class="links">
+                    <a class="link primary" href="paginadecompra.html" data-config="checkout">
+                        <span class="tile">▶</span>
+                        <span class="label">
+                            QUERO APRENDER COM IA
+                            <small>Conheça o curso</small>
+                        </span>
+                        <span class="arrow">›</span>
+                    </a>
+                    <button class="link" id="open-gallery">
+                        <span class="tile">🎬</span>
+                        <span class="label">VEJA EXEMPLOS DE ANIMAÇÕES</span>
+                        <span class="arrow">›</span>
+                    </button>
+                    <button class="link" data-dialog="course">
+                        <span class="tile">📚</span>
+                        <span class="label">O QUE VOU APRENDER?</span>
+                        <span class="arrow">›</span>
+                    </button>
+                    <a class="link" href="#" data-config="support">
+                        <span class="tile">💬</span>
+                        <span class="label">FALE COM O SUPORTE</span>
+                        <span class="arrow">›</span>
+                    </a>
+                    <a class="link" href="#" data-config="members">
+                        <span class="tile">🎓</span>
+                        <span class="label">JÁ SOU ALUNO — ACESSAR CURSO</span>
+                        <span class="arrow">›</span>
+                    </a>
+                </div>
+                <div id="status" role="status"></div>
+                <p class="note">© Cria com IA • Da sua imaginação à tela.</p>
+            </section>
+        </main>
+        <dialog id="course">
+            <h2>O que você vai aprender</h2>
+            <p>Conheça a proposta do curso para iniciantes: criação de prompts, roteiros, personagens, cenários, animações 2D, edição e publicação de conteúdo.</p>
+            <p>Ferramentas: ChatGPT, Claude, Gemini, Google Flow e Grok.</p>
+            <p>Formato planejado: aulas gravadas e materiais complementares em PDF.</p>
+            <button data-close>Voltar</button>
+        </dialog>
+        <dialog id="gallery" aria-label="Galeria de animações">
+            <div class="gallery-bg"></div>
+            <div class="gallery-stage">
+                <img class="ghost prev" alt="Vídeo anterior">
+                <img class="ghost next" alt="Próximo vídeo">
+                <button class="nav-arrow left" aria-label="Anterior">‹</button>
+                <article class="reel">
+                    <div class="reel-head">
+                        <span class="reel-logo">IA</span>
+                        zedaia2
+                    </div>
+                    <video id="reel-video" controls playsinline preload="none"></video>
+                    <div class="reel-stats" id="reel-stats"></div>
+                    <p class="reel-desc" id="reel-desc"></p>
+                </article>
+                <button class="nav-arrow right" aria-label="Próximo">›</button>
+            </div>
+            <div class="gallery-footer">
+                <div class="dots"></div>
+                <div class="gallery-tools">
+                    <a href="https://www.instagram.com/zedaia2/" target="_blank" rel="noopener noreferrer">↗ Ver Instagram</a>
+                    <button id="gallery-share" aria-label="Compartilhar página">↗</button>
+                    <button id="gallery-close" aria-label="Fechar galeria">×</button>
+                </div>
+                <p class="gallery-caption">Métricas registradas nos prints enviados; não atualizadas em tempo real.</p>
+            </div>
+        </dialog>
+        <script src="script.js"></script>
+    </body>
+</html>
