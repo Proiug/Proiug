@@ -1,6 +1,6 @@
 // PREENCHA OS LINKS REAIS ANTES DE PUBLICAR.
 const config = {
-  checkout: "paginadecompra.html",
+  checkout: "https://pay.kiwify.com.br/js0XJiA",
   instagram: "https://www.instagram.com/zedaia2/",
   tiktok: "https://www.tiktok.com/@ia_melhores_videos",
   portfolio: "",
